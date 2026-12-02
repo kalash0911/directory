@@ -8,13 +8,20 @@
   "settings": {
     "import/resolver": {
       "node": {
-        "paths": ["src"],
-        "extensions": [".js", ".ts"]
+        "paths": [
+          "src"
+        ],
+        "extensions": [
+          ".js",
+          ".ts"
+        ]
       }
     }
   },
   "rules": {
-    "no-unused-vars": [
+    "no-unused-vars": "off",
+    "react/react-in-jsx-scope": "off",
+    "@typescript-eslint/no-unused-vars": [
       "error",
       {
         "vars": "all",
@@ -22,7 +29,6 @@
         "ignoreRestSiblings": true,
         "argsIgnorePattern": "^_"
       }
-    ],
-    "react/react-in-jsx-scope": "off"
+    ]
   }
 }
