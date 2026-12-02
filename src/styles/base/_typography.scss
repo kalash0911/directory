@@ -19,6 +19,14 @@ h6,
 }
 
 h1,
+h2,
+h3 {
+	font-family: $headings-font-family;
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+}
+
+h1,
 .h1 {
 	font-size: $h1-font-size;
 }

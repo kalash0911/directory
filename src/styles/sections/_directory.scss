@@ -1,0 +1,91 @@
+// Directory section: cards grid + sticky map. On < desktop the map is toggled via body.show-map.
+
+.directory {
+  padding-bottom: 80px;
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 36%);
+    gap: 32px;
+    align-items: start;
+    padding-top: 24px;
+
+    @include media('<desktop') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__map {
+    position: sticky;
+    top: calc(var(--header-h) + var(--toolbar-h) + 24px);
+    height: calc(100vh - var(--header-h) - var(--toolbar-h) - 48px);
+    min-height: 420px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+
+    @include media('<desktop') {
+      display: none;
+      position: relative;
+      top: 0;
+      height: calc(100vh - 260px);
+      order: -1;
+    }
+  }
+}
+
+.show-map .directory__map {
+  display: block;
+}
+
+@include media('<desktop') {
+  .show-map .directory__list {
+    display: none;
+  }
+}
+
+.results-meta {
+  min-height: 1.5em;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @include media('<tablet') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @include media('<phone') {
+    gap: 8px;
+  }
+}
+
+.empty {
+  padding: 64px 24px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}

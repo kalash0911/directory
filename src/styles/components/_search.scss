@@ -1,0 +1,39 @@
+.search {
+  position: relative;
+  flex: 0 1 300px;
+  min-width: 220px;
+
+  @include media('<desktop') {
+    flex: 1 1 100%;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 42px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font: 15px var(--font-body);
+    color: var(--ink);
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: var(--ink);
+    }
+  }
+}

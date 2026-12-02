@@ -1,0 +1,29 @@
+// Image placeholder for places without a photo: tinted panel with category icon + initials.
+// Used in cards (.card__media--placeholder) and the place dialog (.dialog-media--placeholder).
+
+.card__media.card__media--placeholder,
+.dialog-media.dialog-media--placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--cat) 30%, transparent) 0 22%, transparent 23%),
+    repeating-linear-gradient(-45deg, transparent 0 14px, color-mix(in srgb, var(--cat) 7%, transparent) 14px 15px),
+    color-mix(in srgb, var(--cat) 14%, var(--card));
+  color: var(--cat);
+}
+
+.placeholder__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.placeholder__initials {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  opacity: 0.9;
+}

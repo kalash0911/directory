@@ -1,0 +1,48 @@
+// Sticky filter bar above the directory: search, category chips, "Open now", sort, map switch.
+
+.toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 900;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: var(--toolbar-h);
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    @include media('<desktop') {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+
+    @include media('<desktop') {
+      width: 100%;
+      margin-left: 0;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// "Map / List" switch — only below desktop, where the map isn't shown next to the list.
+// Must come after .btn (same specificity) to override its display.
+.map-switch {
+  display: none;
+  min-height: 38px;
+
+  @include media('<desktop') {
+    display: inline-flex;
+  }
+}

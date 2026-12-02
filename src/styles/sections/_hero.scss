@@ -1,0 +1,45 @@
+.hero {
+  padding: 72px 0 56px;
+
+  @include media('<tablet') {
+    padding: 40px 0 32px;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__title {
+    max-width: 14ch;
+    margin: 0 0 24px;
+    font-size: clamp(44px, 8vw, 112px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+
+    em {
+      font-style: normal;
+      color: var(--accent);
+    }
+  }
+
+  &__lead {
+    max-width: 640px;
+    margin: 0 0 40px;
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--muted);
+
+    strong {
+      color: var(--ink);
+    }
+  }
+}

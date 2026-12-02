@@ -1,0 +1,50 @@
+// Switch built on a visually hidden checkbox ("Open now").
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &__track {
+    position: relative;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+  }
+
+  input:checked + &__track {
+    background: var(--green);
+
+    &::after {
+      transform: translateX(16px);
+    }
+  }
+
+  input:focus-visible + &__track {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

@@ -6,6 +6,26 @@ $black: #000;
 $white: #fff;
 $gray: #ccc;
 
+// Site palette
+$paper: #f5efe4; // page background
+$paper-2: #ede4d3; // secondary background (about section, map placeholder)
+$card: #fffdf8; // cards, inputs, dialog
+$ink: #1b1a17; // main text
+$ink-soft: #3e3a33; // long-form text
+$muted: #6b655b; // secondary text
+$line: #ddd2bf; // borders
+$accent: #e4472b; // brand red
+$green: #2f6b4f; // "open now"
+$gold: #e8a531; // TOP places, rating stars
+$amber: #c27a0e; // "closes soon"
+$red-closed: #a3392a; // "closed"
+$footer-text: #c9c1b3;
+$footer-muted: #8f877a;
+$logo-light-muted: #a59d90;
+
+// Fonts
+$font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 $base-font-sans-serif: 'Arial', 'Helvetica Neue', 'Helvetica', sans-serif;
 $base-font-serif: 'Times New Roman', 'Times', 'Baskerville', 'Georgia', serif;
@@ -16,11 +36,11 @@ $Lora: 'Lora', $base-font-sans-serif;
 $rem-base: 16px;
 
 // Body
-$base-text-color: $black !default;
-$base-background-color: $white !default;
+$base-text-color: $ink !default;
+$base-background-color: $paper !default;
 $font-size-base: 16px !default;
-$line-height-base: 1.2 !default;
-$base-font-family: $base-font-sans-serif !default;
+$line-height-base: 1.5 !default;
+$base-font-family: $font-body !default;
 
 $vertical-rhythm: (
     $line-height-base * 1em
@@ -29,9 +49,9 @@ $vertical-rhythm: (
 $base-min-width: 320px;
 
 // Liks
-$base-link-color: $black;
+$base-link-color: inherit;
 
-// Buttons 
+// Buttons
 $btn-color: $white !default;
 $btn-background: $black !default;
 $btn-padding: 0.4em 0.7em !default;
@@ -51,7 +71,7 @@ $h4-font-size: 22px;
 $h5-font-size: 17px;
 $h6-font-size: 15px;
 
-$headings-font-family: $base-font-sans-serif;
+$headings-font-family: $font-display;
 $headings-color: inherit !default;
 
 
@@ -70,3 +90,35 @@ $semi-bold:   600;
 $bold:        700;
 $extra-bold:  800;
 $heavy:       900;
+
+// Layout
+$container-max-width: 1360px;
+$radius: 18px;
+$header-height: 68px;
+$toolbar-height: 76px;
+
+// Easing
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+// CSS custom properties — used by components (and can be read/overridden at runtime).
+:root {
+  --paper: #{$paper};
+  --paper-2: #{$paper-2};
+  --card: #{$card};
+  --ink: #{$ink};
+  --ink-soft: #{$ink-soft};
+  --muted: #{$muted};
+  --line: #{$line};
+  --accent: #{$accent};
+  --green: #{$green};
+  --gold: #{$gold};
+  --amber: #{$amber};
+  --red-closed: #{$red-closed};
+  --radius: #{$radius};
+  --header-h: #{$header-height};
+  --toolbar-h: #{$toolbar-height};
+  --font-display: #{$font-display};
+  --font-body: #{$font-body};
+  --shadow: 0 1px 2px rgba(27, 26, 23, 0.06), 0 8px 24px -12px rgba(27, 26, 23, 0.18);
+  --ease-out: #{$ease-out};
+}

@@ -1,0 +1,67 @@
+// Small inline labels: category badge, rating, open/closed status.
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cat) 12%, transparent);
+  color: var(--cat);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    fill: var(--gold);
+  }
+
+  small {
+    font-weight: 400;
+    color: var(--muted);
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &--open {
+    color: var(--green);
+  }
+
+  &--closing {
+    color: var(--amber);
+  }
+
+  &--closed {
+    color: var(--red-closed);
+  }
+}

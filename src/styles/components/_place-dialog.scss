@@ -1,0 +1,227 @@
+// Place details dialog (renderDialog() in main.ts). Bottom sheet on phones.
+
+.place-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgba(27, 26, 23, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  &[open] {
+    animation: dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @include media('<tablet') {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92vh;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  h3 {
+    margin: 28px 0 12px;
+    font-size: 20px;
+  }
+
+  &__inner {
+    position: relative;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba($card, 0.92);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    background: var(--ink);
+
+    svg {
+      stroke: var(--paper);
+    }
+  }
+}
+
+.dialog-media {
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: var(--paper-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--placeholder {
+    padding: 24px 28px;
+
+    .placeholder__initials {
+      font-size: 96px;
+    }
+
+    .placeholder__icon svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+.dialog-content {
+  padding: 24px 28px 28px;
+
+  @include media('<tablet') {
+    padding: 20px 20px 28px;
+  }
+
+  h2 {
+    margin: 4px 0 6px;
+    font-size: clamp(30px, 5vw, 40px);
+    font-weight: 800;
+  }
+}
+
+.dialog-type {
+  margin: 0 0 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dialog-desc {
+  margin: 16px 0 0;
+  font-size: 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.info {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+
+  li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+    word-break: break-word;
+
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 6px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    width: 130px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .is-today {
+    th,
+    td {
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+}
+
+.hours-raw {
+  font-size: 15px;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.photo-credit {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+
+  a {
+    text-decoration: underline;
+  }
+}

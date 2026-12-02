@@ -1,1 +1,60 @@
-#header {}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-h);
+  background: rgba($paper, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  // Phones: drop "Wien" next to the logo so logo + nav fit in 320–480px.
+  @include media('<phone') {
+    .logo__text span {
+      display: none;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-weight: 500;
+  font-size: 15px;
+
+  a {
+    position: relative;
+    padding: 6px 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: right 0.25s;
+    }
+
+    &:hover::after {
+      right: 0;
+    }
+  }
+
+  @include media('<phone') {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 360px) {
+    gap: 10px;
+    font-size: 13px;
+  }
+}

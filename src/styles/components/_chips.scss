@@ -1,0 +1,147 @@
+// Category filter row: [‹] [chips…] [›]
+// Arrows sit beside the row (not on top of it) and only appear when it overflows.
+// .is-overflowing / .has-prev / .has-next are toggled from JS (updateChipEdges in main.ts).
+
+.chips-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  @include media('<desktop') {
+    flex-basis: 100%;
+  }
+}
+
+// Edge fades appear on the side where more chips are hidden.
+.chips {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  cursor: grab;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .has-prev & {
+    --fade-l: 32px;
+  }
+
+  .has-next & {
+    --fade-r: 32px;
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+
+    .chip {
+      pointer-events: none;
+    }
+  }
+}
+
+.chips-arrow {
+  display: none;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  .is-overflowing & {
+    display: grid;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  // Touch devices scroll by swiping; arrows are only for mouse users.
+  @media (hover: none) {
+    display: none !important;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 500 14px/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: var(--cat, var(--ink));
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  &:hover {
+    border-color: var(--cat, var(--ink));
+  }
+
+  &.is-active {
+    background: var(--cat, var(--ink));
+    border-color: var(--cat, var(--ink));
+    color: #fff;
+
+    svg,
+    span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+}

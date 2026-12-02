@@ -1,0 +1,51 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+
+  &__mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: inset 0 0 0 5px var(--ink);
+  }
+
+  &__text span {
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  // Footer variant on dark background
+  &--light {
+    color: var(--paper);
+
+    .logo__mark {
+      box-shadow: inset 0 0 0 5px var(--paper);
+    }
+
+    .logo__text span {
+      color: $logo-light-muted;
+    }
+  }
+
+  @include media('<phone') {
+    font-size: 19px;
+    gap: 8px;
+
+    &__mark {
+      width: 18px;
+      height: 18px;
+      box-shadow: inset 0 0 0 4px var(--ink);
+    }
+  }
+
+  @media (max-width: 360px) {
+    font-size: 17px;
+  }
+}

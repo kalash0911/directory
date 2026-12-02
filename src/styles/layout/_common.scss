@@ -1,0 +1,16 @@
+#wrapper {
+  position: relative;
+  // `clip` instead of `hidden`: hidden would break `position: sticky` (header, toolbar, map).
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 32px;
+
+  @include media('<tablet') {
+    padding: 0 16px;
+  }
+}
