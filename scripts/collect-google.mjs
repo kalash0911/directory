@@ -20,6 +20,7 @@ import {
   titleCase,
   writePlaces,
 } from './lib.mjs';
+import { saveWebp } from './photos.mjs';
 
 loadEnv();
 const KEY = process.env.GOOGLE_MAPS_API_KEY;
@@ -116,16 +117,16 @@ async function searchArea(query, rect, found, depth = 0) {
 async function downloadPhoto(place) {
   const photo = place.photos?.[0];
   if (!photo) return null;
-  const file = `${place.id}.jpg`;
-  const target = path.join(PHOTO_DIR, file);
-  if (!fs.existsSync(target)) {
+  // Already downloaded on a previous run → reuse, no API request.
+  let photoPath = `photos/${place.id}.webp`;
+  if (!fs.existsSync(path.join(PHOTO_DIR, `${place.id}.webp`))) {
     const url = `https://places.googleapis.com/v1/${photo.name}/media?maxWidthPx=900&key=${KEY}`;
     const res = await fetch(url);
     if (!res.ok) return null;
-    fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+    photoPath = await saveWebp(place.id, Buffer.from(await res.arrayBuffer()));
   }
   return {
-    photo: `photos/${file}`,
+    photo: photoPath,
     photoCredit: (photo.authorAttributions || []).map((a) => ({ name: a.displayName, url: a.uri })),
   };
 }

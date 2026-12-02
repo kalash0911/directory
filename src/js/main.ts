@@ -151,7 +151,13 @@ function media(p: Place, cls: string) {
   const c = CATEGORY_MAP[p.category];
   const url = photoUrl(p);
   if (url) {
-    return `<div class="${cls}"><img src="${esc(url)}" alt="" loading="lazy" decoding="async"></div>`;
+    // Cards get the 480px version (photos/<id>-sm.webp) with the 900px one for wide/retina slots;
+    // the dialog always uses the 900px photo.
+    const img =
+      cls === 'card__media' && url.endsWith('.webp')
+        ? `<img src="${esc(url.replace(/\.webp$/, '-sm.webp'))}" srcset="${esc(url.replace(/\.webp$/, '-sm.webp'))} 480w, ${esc(url)} 900w" sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 260px" alt="" loading="lazy" decoding="async">`
+        : `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+    return `<div class="${cls}">${img}</div>`;
   }
   return `<div class="${cls} ${cls}--placeholder" style="--cat:${c.color}">
     <span class="placeholder__icon">${c.icon}</span>
