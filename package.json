@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint . --ext .ts",
     "collect:osm": "node scripts/collect-osm.mjs",
-    "collect:google": "node scripts/collect-google.mjs",
-    "photos:optimize": "node scripts/optimize-photos.mjs"
+    "photos:optimize": "node scripts/optimize-photos.mjs",
+    "collect:mapillary": "node scripts/collect-mapillary.mjs"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.12",

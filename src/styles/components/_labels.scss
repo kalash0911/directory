@@ -1,4 +1,4 @@
-// Small inline labels: category badge, rating, open/closed status.
+// Small inline labels: category badge, open/closed status.
 
 .badge {
   display: inline-flex;
@@ -16,25 +16,6 @@
   svg {
     width: 14px;
     height: 14px;
-  }
-}
-
-.rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
-
-  svg {
-    width: 15px;
-    height: 15px;
-    fill: var(--gold);
-  }
-
-  small {
-    font-weight: 400;
-    color: var(--muted);
   }
 }
 

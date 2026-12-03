@@ -97,7 +97,7 @@ const state = {
   category: null as CategoryKey | null,
   query: '',
   openNow: false,
-  sort: 'name' as 'name' | 'distance' | 'rating',
+  sort: 'name' as 'name' | 'distance',
   limit: PAGE_SIZE,
 };
 
@@ -120,13 +120,6 @@ function filtered(): Place[] {
   });
   const dist = (p: Place) => index.get(p.id)!.distance;
   if (state.sort === 'distance') list.sort((a, b) => dist(a) - dist(b));
-  else if (state.sort === 'rating')
-    list.sort(
-      (a, b) =>
-        (b.rating ?? -1) - (a.rating ?? -1) ||
-        (b.ratingCount ?? 0) - (a.ratingCount ?? 0) ||
-        a.name.localeCompare(b.name),
-    );
   else list.sort((a, b) => a.name.localeCompare(b.name));
 
   // TOP places go first, in the order from featured.ts; the rest keep the chosen sort.
@@ -165,12 +158,6 @@ function media(p: Place, cls: string) {
   </div>`;
 }
 
-function rating(p: Place) {
-  if (p.rating == null) return '';
-  const price = p.priceLevel ? ` · ${'€'.repeat(p.priceLevel)}` : '';
-  return `<span class="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>${p.rating.toFixed(1)}<small>(${p.ratingCount ?? 0})</small>${price}</span>`;
-}
-
 const topLabel = `<span class="top-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>Top</span>`;
 
 function card(p: Place) {
@@ -180,7 +167,7 @@ function card(p: Place) {
       ${top ? topLabel : ''}
       ${media(p, 'card__media')}
       <div class="card__body">
-        <div class="card__top">${categoryBadge(p)}${rating(p)}</div>
+        <div class="card__top">${categoryBadge(p)}</div>
         <h3 class="card__title">${esc(p.name)}</h3>
         <p class="card__type">${esc(p.type)}</p>
         <p class="card__meta">${esc(p.address || walkLabel(index.get(p.id)!.distance))}</p>
@@ -329,9 +316,7 @@ function renderDialog(p: Place) {
   const week = weeklyHours(p);
   const today = nowIn(area.timeZone).day;
   const dist = index.get(p.id)!.distance;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}${
-    p.source === 'google' ? `&destination_place_id=${encodeURIComponent(p.id)}` : ''
-  }`;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 
   const rows: string[] = [];
   if (p.address)
@@ -369,7 +354,7 @@ function renderDialog(p: Place) {
     </button>
     ${media(p, 'dialog-media')}
     <div class="dialog-content">
-      <div class="card__top">${categoryBadge(p)}${rating(p)}</div>
+      <div class="card__top">${categoryBadge(p)}</div>
       <h2 id="dialog-title">${esc(p.name)}</h2>
       <p class="dialog-type">${esc(p.type)}</p>
       ${status.state !== 'unknown' ? `<p><span class="status status--${status.state}">${esc(status.label)}</span></p>` : ''}
@@ -467,7 +452,6 @@ $<HTMLInputElement>('[data-open-now]').addEventListener('change', (e) => {
 });
 
 const sortSelect = $<HTMLSelectElement>('[data-sort]');
-if (!data.places.some((p) => p.rating != null)) sortSelect.querySelector('[value="rating"]')?.remove();
 sortSelect.addEventListener('change', () => {
   state.sort = sortSelect.value as typeof state.sort;
   render();
@@ -522,7 +506,14 @@ const updated = new Date(data.collectedAt).toLocaleDateString('en-GB', {
   year: 'numeric',
 });
 $('[data-source-meta]').textContent = `${data.attribution}. Last updated ${updated}.`;
-$('[data-footer-credits]').textContent = `${data.attribution} · Map © OpenStreetMap contributors`;
+const hasMapillary = data.places.some((p) => p.photoCredit?.some((c) => c.url?.includes('mapillary.com')));
+$('[data-footer-credits]').textContent = [
+  data.attribution,
+  'Map © OpenStreetMap contributors',
+  hasMapillary && 'Street photos © Mapillary contributors (CC BY-SA 4.0)',
+]
+  .filter(Boolean)
+  .join(' · ');
 
 renderTiles(counts);
 render();

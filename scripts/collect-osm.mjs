@@ -111,9 +111,6 @@ for (const el of data.elements) {
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `${name}, ${address(t) || `${config.name}, ${config.city}`}`,
     )}`,
-    rating: null,
-    ratingCount: null,
-    priceLevel: null,
     hours: parseOsmOpeningHours(t.opening_hours),
     hoursText: null,
     hoursRaw: t.opening_hours || null,

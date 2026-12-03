@@ -17,7 +17,7 @@ export interface Period {
 
 export interface Place {
   id: string;
-  source: 'google' | 'osm';
+  source: 'osm';
   name: string;
   category: CategoryKey;
   type: string;
@@ -27,9 +27,6 @@ export interface Place {
   phone: string | null;
   website: string | null;
   mapsUrl: string | null;
-  rating: number | null;
-  ratingCount: number | null;
-  priceLevel: number | null;
   hours: Period[] | null;
   hoursText: string[] | null;
   hoursRaw?: string | null;
@@ -49,7 +46,7 @@ export interface Dataset {
     center: { lat: number; lng: number };
     radiusMeters: number;
   };
-  source: 'google' | 'osm';
+  source: 'osm';
   attribution: string;
   collectedAt: string;
   places: Place[];

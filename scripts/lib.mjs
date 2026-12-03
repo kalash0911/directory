@@ -1,4 +1,4 @@
-// Shared helpers for the place collectors (Google Places + OpenStreetMap).
+// Shared helpers for the place collectors (OpenStreetMap + Mapillary).
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -51,25 +51,6 @@ export function boundsFromCircle(center, radius) {
 // ---------------------------------------------------------------- categories
 
 export const CATEGORIES = ['eat', 'cafe', 'drink', 'shop', 'health', 'services', 'culture', 'stay'];
-
-const has = (list, value) => list.some((x) => (x.endsWith('*') ? value.startsWith(x.slice(0, -1)) : x === value) || (x.startsWith('*') && value.endsWith(x.slice(1))));
-
-const GOOGLE_RULES = [
-  ['cafe', ['cafe', 'coffee_shop', 'bakery', 'cafeteria', 'tea_house', 'dessert_shop', 'confectionery', 'pastry_shop', 'donut_shop', 'chocolate_shop', 'juice_shop', 'bagel_shop']],
-  ['drink', ['bar', 'pub', 'wine_bar', 'night_club', 'cocktail_bar', 'bar_and_grill', 'beer_garden', 'brewery', 'lounge_bar', 'karaoke']],
-  ['eat', ['restaurant', '*_restaurant', 'meal_takeaway', 'meal_delivery', 'food_court', 'ice_cream_shop', 'deli', 'diner', 'bistro', 'snack_bar', 'food']],
-  ['stay', ['lodging', 'hotel', 'hostel', 'guest_house', 'bed_and_breakfast', 'motel', 'apartment_hotel']],
-  ['health', ['pharmacy', 'drugstore', 'doctor', 'dentist', 'dental_clinic', 'hospital', 'medical_lab', 'physiotherapist', 'beauty_salon', 'hair_salon', 'hair_care', 'barber_shop', 'nail_salon', 'spa', 'massage', 'gym', 'fitness_center', 'yoga_studio', 'skin_care_clinic', 'chiropractor', 'veterinary_care', 'optician']],
-  ['culture', ['art_gallery', 'museum', 'performing_arts_theater', 'movie_theater', 'library', 'church', 'mosque', 'synagogue', 'place_of_worship', 'school', 'primary_school', 'secondary_school', 'university', 'community_center', 'cultural_center', 'park', 'tourist_attraction', 'concert_hall', 'art_studio', 'event_venue', 'preschool']],
-  ['shop', ['*_store', 'store', 'supermarket', 'market', 'grocery_store', 'shopping_mall', 'florist', 'butcher_shop', 'liquor_store', 'gift_shop', 'asian_grocery_store', 'food_store']],
-];
-
-export function categoryFromGoogle(primaryType, types = []) {
-  for (const t of [primaryType, ...types].filter(Boolean)) {
-    for (const [cat, list] of GOOGLE_RULES) if (has(list, t)) return cat;
-  }
-  return 'services';
-}
 
 export function categoryFromOsm(tags) {
   const { amenity, shop, tourism, leisure, office, craft, healthcare } = tags;
@@ -163,23 +144,6 @@ export function parseOsmOpeningHours(raw) {
   const periods = [];
   for (const [d, ranges] of byDay) for (const r of ranges) periods.push({ d, ...r });
   return periods.sort((a, b) => a.d - b.d || a.o - b.o);
-}
-
-export function googlePeriods(regularOpeningHours) {
-  const periods = regularOpeningHours?.periods;
-  if (!periods?.length) return null;
-  // Open 24/7 is encoded as a single period without a close time.
-  if (periods.length === 1 && !periods[0].close) {
-    return [0, 1, 2, 3, 4, 5, 6].map((d) => ({ d, o: 0, c: 1440 }));
-  }
-  return periods
-    .filter((p) => p.open && p.close)
-    .map((p) => {
-      const o = p.open.hour * 60 + (p.open.minute || 0);
-      const dayDiff = (p.close.day - p.open.day + 7) % 7;
-      const c = dayDiff * 1440 + p.close.hour * 60 + (p.close.minute || 0);
-      return { d: p.open.day, o, c: c <= o ? c + 7 * 1440 : c };
-    });
 }
 
 // ------------------------------------------------------------------- output

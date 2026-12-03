@@ -5,16 +5,15 @@
  *
  * Each entry is either:
  *   - the place id   — open the card on the site and copy it from the address bar:
- *                      …/directory/#place=ChIJzwUiR4EHbUcRdNwGK12CCXw  →  'ChIJzwUiR4EHbUcRdNwGK12CCXw'
+ *                      …/directory/#place=osm-node-10773801505  →  'osm-node-10773801505'
  *   - the exact name — as shown on the card (case doesn't matter).
  *     If several places share a name, use the id instead.
  *
- * Google ids (ChIJ…) survive re-collecting the data; names can change if Google renames a place.
- * Note: ids from the OpenStreetMap collector (osm-…) don't exist in Google data and vice versa.
+ * Ids (osm-…) come from OpenStreetMap and survive re-collecting the data.
  * Entries that match nothing are reported in the browser console (dev mode only).
  */
 export const FEATURED: string[] = [
-  'ChIJmbIsCQAHbUcRf1hxSWC8aiA', // Bäckerei Ahi
-  'ChIJzwUiR4EHbUcRdNwGK12CCXw', // 16er Würstelstand
-  'ChIJ-WJ3RUEHbUcRFvXaYNmWjfY', // Aiyi Massage
+  'osm-node-1705493524', // AHi Bäckerei
+  'osm-node-10773801505', // 16er Würstelstand
+  'osm-node-3636472609', // Ai Yi Massage
 ];

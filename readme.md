@@ -16,36 +16,23 @@ npm run build      # static site in dist/
 
 ## Collecting places
 
-Places come from `src/data/places.json`, which is produced by one of two collectors. Both read
-the area from [scripts/area.config.json](scripts/area.config.json) (center, radius, name, city,
-time zone, Google search queries).
-
-### Google Maps (Places API)
-
-1. In Google Cloud, enable **Places API (New)** and create an API key.
-2. Copy `.env.example` to `.env` and set `GOOGLE_MAPS_API_KEY=...`.
-3. Run:
+Everything is free and may be stored: place data from OpenStreetMap, photos from Mapillary.
+Both read the area from [scripts/area.config.json](scripts/area.config.json) (center, radius,
+name, city, time zone).
 
 ```sh
-npm run collect:google              # with photos (saved to public/photos/)
-npm run collect:google -- --no-photos
+npm run collect:osm         # places → src/data/places.json (no key needed)
+npm run collect:mapillary   # facade photos → public/photos/ (needs MAPILLARY_TOKEN in .env)
 ```
 
-The collector runs a Text Search for every query in `googleQueries`, restricted to the area.
-Any query that hits Google's 60-result limit is split into 4 smaller areas and searched again,
-so dense streets are covered completely. You get the name, type, address, phone, website,
-rating, price level, opening hours, description and a photo for each place.
+- **OpenStreetMap** (ODbL): name, type, address, opening hours, phone, website.
+- **Mapillary** (CC BY-SA 4.0): for every place, a street-level photo taken 6–40 m away with
+  the camera pointing at the place. Author and licence are shown in the place dialog.
+  Get a free token: mapillary.com → Dashboard → Developers → Register application →
+  "Access Token", then put `MAPILLARY_TOKEN=MLY|...` into `.env` (see `.env.example`).
+  Run it after `collect:osm`; add `--refresh` to re-pick every photo.
 
-Google Places is billed per request. One run for this area costs roughly 30–100 searches plus
-one photo request per place.
-
-### OpenStreetMap (no key)
-
-```sh
-npm run collect:osm
-```
-
-This is free, needs no key, and doesn't include ratings or photos.
+TOP places (always first in the list) are set in [src/js/featured.ts](src/js/featured.ts).
 
 ## Another district
 
@@ -56,11 +43,11 @@ the "About" section in `src/index.html`.
 ## Structure
 
 ```
-scripts/            data collectors (Node, no extra dependencies)
+scripts/            data collectors (Node)
 src/data/           places.json — generated data
 src/js/main.ts      filters, cards, detail dialog, URL (#place=<id>)
 src/js/hours.ts     "open now" logic in the district's time zone
 src/js/map.ts       Leaflet map
 src/js/categories.ts category names, colours, icons
-src/styles/layout/_directory.scss  site styles
+src/styles/          SCSS: base/ (variables, global), layout/, components/, sections/
 ```
