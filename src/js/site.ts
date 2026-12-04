@@ -1,5 +1,6 @@
 // Runs on every page: area name/numbers in the markup, active nav item, footer credits.
 import { area, data } from './core';
+import { setupFaq } from './faq';
 
 export function initSite() {
   document.querySelectorAll('[data-area-name]').forEach((el) => (el.textContent = area.name));
@@ -12,6 +13,8 @@ export function initSite() {
   document.querySelectorAll<HTMLElement>('[data-nav]').forEach((a) => {
     if (a.dataset.nav === page) a.setAttribute('aria-current', 'page');
   });
+
+  setupFaq();
 
   // Mobile menu. html.nav-open dims the page (see layout/_header.scss) and locks scrolling.
   const root = document.documentElement;

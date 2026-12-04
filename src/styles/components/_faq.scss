@@ -40,7 +40,8 @@
     }
   }
 
-  details[open] summary::after {
+  // .is-closing: the plus comes back as soon as closing starts (see js/faq.ts).
+  details[open]:not(.is-closing) summary::after {
     transform: rotate(0deg);
   }
 
