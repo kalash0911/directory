@@ -1,0 +1,32 @@
+// Home "Behind every stall are people." — dark band.
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+
+  @include media('<tablet') {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(36px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  &__text {
+    p {
+      margin: 0 0 16px;
+      font-size: 18px;
+      color: $footer-text;
+    }
+
+    .btn {
+      margin-top: 8px;
+    }
+  }
+}

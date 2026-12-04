@@ -1,0 +1,35 @@
+// Home map preview: text on the left, live map on the right.
+
+.map-teaser {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 48px;
+  align-items: center;
+
+  @include media('<tablet') {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  &__text p {
+    margin: 16px 0 24px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  &__map {
+    height: 420px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+
+    @include media('<tablet') {
+      height: 320px;
+    }
+
+    .map {
+      height: 100%;
+    }
+  }
+}

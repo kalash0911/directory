@@ -1,0 +1,104 @@
+// Guide article cards (templates/guide-cards.html). --cat sets the card colour.
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include media('<desktop') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media('<phone') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.35s;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--cat);
+    box-shadow: var(--shadow);
+  }
+
+  &__art {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 16 / 9;
+    padding: 16px 18px;
+    background: var(--cat);
+    color: #fff;
+    overflow: hidden;
+
+    // soft circles as a simple illustration
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(#fff, 0.14);
+    }
+
+    &::before {
+      width: 70%;
+      aspect-ratio: 1;
+      top: -30%;
+      right: -15%;
+    }
+
+    &::after {
+      width: 35%;
+      aspect-ratio: 1;
+      bottom: -12%;
+      right: 30%;
+    }
+
+    span {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  &__eyebrow {
+    margin: 16px 18px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__title {
+    margin: 0 18px 8px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  &__text {
+    margin: 0 18px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+}

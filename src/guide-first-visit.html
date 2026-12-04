@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Yppenplatz in 90 minutes: your first visit — Yppenplatz Wien</title>
+  <meta name="description"
+    content="A relaxed 90-minute first visit to Yppenplatz and Brunnenmarkt in Vienna: the market, a coffee on the square and something to take home." />
+</head>
+
+<body data-page="guide">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <article class="article">
+        <header class="page-head">
+          <div class="container container--text">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="./">Yppenplatz Wien</a>
+              <a href="guide.html">Guide</a>
+              <span aria-current="page">First visit</span>
+            </nav>
+            <p class="eyebrow">First visit · 3 min read</p>
+            <h1 class="page-head__title">Yppenplatz in 90 minutes: plan your first visit</h1>
+            <p class="page-head__lead">
+              No rush, no checklist — just a simple loop through the market and the square that shows you what the
+              neighbourhood is about.
+            </p>
+          </div>
+        </header>
+
+        <div class="container container--text article__body">
+          <h2 id="route">The 90-minute route</h2>
+          <p class="note">Times are estimates — stay longer wherever you like.</p>
+          <ol class="route">
+            <li>
+              <h3>Arrive <span>10 min</span></h3>
+              <p>Take the U6 to Josefstädter Straße or Thaliastraße and walk a few minutes west into Ottakring.
+                <a href="visit.html#transport">How to get here</a></p>
+            </li>
+            <li>
+              <h3>Walk the market <span>35 min</span></h3>
+              <p>Brunnenmarkt runs along Brunnengasse — stalls with fruit and vegetables, olives, spices, fresh bread,
+                cheese and meat. Taste, compare prices and don't be shy to ask what something is.</p>
+            </li>
+            <li>
+              <h3>Coffee on the square <span>30 min</span></h3>
+              <p>At the end of the market the street opens onto Yppenplatz. Pick a terrace, order a coffee or a late
+                breakfast and watch the square.</p>
+              <div class="cards cards--inline" data-place-list data-cat="cafe" data-limit="3"></div>
+            </li>
+            <li>
+              <h3>Something to take home <span>15 min</span></h3>
+              <p>Bread from a bakery, cheese, nuts or spices from the market — or a quick bite to go.</p>
+              <div class="cards cards--inline" data-place-list data-q="bakery|cheese|deli" data-limit="3"></div>
+            </li>
+          </ol>
+
+          <h2>Good to know</h2>
+          <ul>
+            <li>The market is busiest on Saturday mornings and closed on Sundays.
+              <a href="visit.html#hours">Market hours</a></li>
+            <li>Many stalls prefer cash.</li>
+            <li>Everything on this route is within about ten minutes' walk.</li>
+          </ul>
+
+          <p class="article__sources">
+            Places and opening hours come from OpenStreetMap and are refreshed regularly.
+            <a href="about.html#sources">About our sources</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="section section--paper">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">More guides</h2>
+            <a class="link-arrow" href="guide.html">All guides</a>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

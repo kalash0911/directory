@@ -13,6 +13,10 @@ export default defineConfig({
   base: '/directory',
   root: 'src',
   publicDir: '../public',
+  // .env lives in the project root; only VITE_* variables reach the browser code.
+  envDir: __dirname,
+  // MapLibre starts its tile worker as an ES module (see src/js/map-base.ts).
+  worker: { format: 'es' },
   plugins: [
     handlebars({ partialDirectory: resolve(__dirname, 'src/templates') }),
   ],

@@ -1,6 +1,8 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { CATEGORY_MAP } from './categories';
+import { esc, photoUrl } from './core';
+import { addBaseMap } from './map-base';
 import type { Dataset, Place } from './types';
 
 export interface DirectoryMap {
@@ -16,23 +18,22 @@ export function createMap(
   onSelect: (id: string) => void,
 ): DirectoryMap {
   const { center, radiusMeters } = data.area;
-  const map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView(
+  const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, minZoom: 13, maxZoom: 19 }).setView(
     [center.lat, center.lng],
     16,
   );
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    className: 'map-tiles',
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  map.attributionControl.addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
+  void addBaseMap(map, L);
 
   const areaCircle = L.circle([center.lat, center.lng], {
     radius: radiusMeters,
     color: '#1b1a17',
-    weight: 1,
-    dashArray: '4 6',
+    opacity: 0.35,
+    weight: 1.2,
+    dashArray: '2 6',
+    lineCap: 'round',
     fill: false,
     interactive: false,
   }).addTo(map);
@@ -53,20 +54,46 @@ export function createMap(
   map.once('focus click', () => map.scrollWheelZoom.enable());
 
   const layer = L.layerGroup().addTo(map);
-  const markers = new Map<string, L.CircleMarker>();
+  const markers = new Map<string, L.Marker>();
+  const byPlace = new Map(data.places.map((p) => [p.id, p]));
 
+  // Each place is a small coloured dot (HTML, see components/_map-pin.scss). On hover — or when
+  // highlighted from a card/dialog — it grows into a circle with the place's photo (or category icon).
   for (const place of data.places) {
-    const color = CATEGORY_MAP[place.category]?.color || '#333';
-    const marker = L.circleMarker([place.lat, place.lng], {
-      radius: 6,
-      color: '#fff',
-      weight: 1.5,
-      fillColor: color,
-      fillOpacity: 0.95,
+    const cat = CATEGORY_MAP[place.category];
+    const photo = photoUrl(place);
+    const src = photo && esc(photo.replace(/\.webp$/, '-sm.webp'));
+    const inner = src
+      ? `<img class="pin__photo" alt="" decoding="async" data-src="${src}">`
+      : `<span class="pin__icon">${cat?.icon || ''}</span>`;
+    const marker = L.marker([place.lat, place.lng], {
+      icon: L.divIcon({
+        className: 'pin-icon',
+        iconSize: [0, 0],
+        html: `<div class="pin" style="--cat:${cat?.color || '#333'}"><span class="pin__media">${inner}</span></div>`,
+      }),
+      keyboard: false,
+      riseOnHover: true,
+      riseOffset: 10000,
     });
-    marker.bindTooltip(place.name, { direction: 'top', offset: [0, -6] });
+    marker.bindTooltip(place.name, { direction: 'top', offset: [0, -50] });
+    marker.on('mouseover', () => loadPhoto(marker));
     marker.on('click', () => onSelect(place.id));
+    marker.on('add', () => place.id === highlighted && setActive(marker, true));
     markers.set(place.id, marker);
+  }
+
+  // Photos are fetched only when a pin is first opened (not 400 images on page load).
+  function loadPhoto(marker: L.Marker) {
+    marker.getElement()?.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
+      if (!img.src) img.src = img.dataset.src!;
+    });
+  }
+
+  function setActive(marker: L.Marker, on: boolean) {
+    marker.getElement()?.querySelector('.pin')?.classList.toggle('is-active', on);
+    marker.setZIndexOffset(on ? 20000 : 0);
+    if (on) loadPhoto(marker);
   }
 
   let highlighted: string | null = null;
@@ -77,13 +104,11 @@ export function createMap(
       ids.forEach((id) => markers.get(id)?.addTo(layer));
     },
     highlight(id) {
-      if (highlighted) markers.get(highlighted)?.setStyle({ radius: 6, weight: 1.5 });
-      highlighted = id;
-      const m = id ? markers.get(id) : null;
-      if (m) {
-        m.setStyle({ radius: 10, weight: 3 });
-        m.bringToFront();
-      }
+      const prev = highlighted ? markers.get(highlighted) : null;
+      if (prev) setActive(prev, false);
+      highlighted = id && byPlace.has(id) ? id : null;
+      const m = highlighted ? markers.get(highlighted) : null;
+      if (m) setActive(m, true);
     },
     focus(place) {
       map.setView([place.lat, place.lng], Math.max(map.getZoom(), 17), { animate: true });

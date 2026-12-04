@@ -13,12 +13,31 @@
     justify-content: space-between;
     height: 100%;
   }
+}
 
-  // Phones: drop "Wien" next to the logo so logo + nav fit in 320–480px.
-  @include media('<phone') {
-    .logo__text span {
-      display: none;
-    }
+// Open mobile menu: lock page scroll and dim everything below the header.
+// The backdrop sits under the header (z-index 1000) but above the rest of the page.
+// Only <html> gets overflow: hidden — on <body> too it would make body its own scroll
+// container, and the sticky header would stick to body's (scrolled-away) top and vanish.
+html.nav-open {
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba($ink, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+
+  .nav-open & {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -43,18 +62,117 @@
       transition: right 0.25s;
     }
 
-    &:hover::after {
+    &:hover::after,
+    &[aria-current='page']::after {
       right: 0;
+    }
+
+    &[aria-current='page'] {
+      font-weight: 600;
     }
   }
 
-  @include media('<phone') {
-    gap: 14px;
-    font-size: 14px;
+  // Tablets & phones: the nav becomes a dropdown panel under the header (toggled by .nav-toggle).
+  @include media('<tablet') {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    font-size: 18px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
+
+    a {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &::after {
+        display: none;
+      }
+
+      &[aria-current='page'] {
+        color: var(--accent);
+      }
+    }
+
+    .nav-open & {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// Burger button — only below tablet.
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  @include media('<tablet') {
+    display: grid;
+    place-items: center;
   }
 
-  @media (max-width: 360px) {
-    gap: 10px;
-    font-size: 13px;
+  &__bars,
+  &__bars::before,
+  &__bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &__bars {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+
+    &::before {
+      top: -7px;
+    }
+
+    &::after {
+      top: 7px;
+    }
+  }
+
+  .nav-open &__bars {
+    background: transparent;
+
+    &::before {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &::after {
+      transform: translateY(-7px) rotate(-45deg);
+    }
   }
 }

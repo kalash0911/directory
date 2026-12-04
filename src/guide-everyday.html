@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Everyday services around Yppenplatz — Yppenplatz Wien</title>
+  <meta name="description"
+    content="Pharmacies, doctors, hairdressers, supermarkets and repairs near Yppenplatz and Brunnenmarkt in Vienna's 16th district." />
+</head>
+
+<body data-page="guide">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <article class="article">
+        <header class="page-head">
+          <div class="container container--text">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="./">Yppenplatz Wien</a>
+              <a href="guide.html">Guide</a>
+              <span aria-current="page">Everyday services</span>
+            </nav>
+            <p class="eyebrow">Living here · 2 min read</p>
+            <h1 class="page-head__title">Everyday services nearby</h1>
+            <p class="page-head__lead">
+              New to the neighbourhood? Most of what you need day to day is within a few minutes' walk.
+            </p>
+          </div>
+        </header>
+
+        <div class="container container--text article__body">
+          <h2>Pharmacies &amp; health</h2>
+          <p>Pharmacies, GPs, dentists and specialists — check the opening hours, many practices close in the
+            afternoon or on certain weekdays.</p>
+          <div class="cards cards--inline" data-place-list data-q="pharmacy|chemist" data-limit="3"></div>
+          <p><a href="places.html?cat=health">All health &amp; beauty places</a></p>
+
+          <h2>Hairdressers &amp; barbers</h2>
+          <p>The area has plenty of hairdressers and barbers, many of them walk-in.</p>
+          <div class="cards cards--inline" data-place-list data-q="hairdresser|barber" data-limit="3"></div>
+
+          <h2>Groceries</h2>
+          <p>Besides the market there are supermarkets and international grocery stores for everything else.</p>
+          <div class="cards cards--inline" data-place-list data-q="supermarket|convenience" data-limit="3"></div>
+
+          <h2>Repairs &amp; services</h2>
+          <p>Phone repairs, tailors, banks, parcel lockers and tradespeople.</p>
+          <div class="cards cards--inline" data-place-list data-cat="services" data-limit="3"></div>
+          <p><a href="places.html?cat=services">All services</a></p>
+
+          <p class="article__sources">
+            Is a practice or shop missing or out of date?
+            <a href="about.html#add-business">Tell us</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="section section--paper">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">More guides</h2>
+            <a class="link-arrow" href="guide.html">All guides</a>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

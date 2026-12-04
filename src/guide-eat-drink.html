@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Eat &amp; drink around Yppenplatz — Yppenplatz Wien</title>
+  <meta name="description"
+    content="Where to eat and drink around Yppenplatz and Brunnenmarkt in Vienna: breakfast, quick lunch, dinner and bars." />
+</head>
+
+<body data-page="guide">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <article class="article">
+        <header class="page-head">
+          <div class="container container--text">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="./">Yppenplatz Wien</a>
+              <a href="guide.html">Guide</a>
+              <span aria-current="page">Eat &amp; drink</span>
+            </nav>
+            <p class="eyebrow">Food &amp; drink · 3 min read</p>
+            <h1 class="page-head__title">Eat &amp; drink around the square</h1>
+            <p class="page-head__lead">
+              From the first coffee to the last drink — the square and the streets around it have something for every
+              time of day.
+            </p>
+          </div>
+        </header>
+
+        <div class="container container--text article__body">
+          <h2>Breakfast &amp; coffee</h2>
+          <p>The cafés on and around Yppenplatz fill up with breakfast crowds, especially at the weekend. On a sunny day
+            the terraces are the place to be.</p>
+          <div class="cards cards--inline" data-place-list data-cat="cafe" data-limit="3"></div>
+
+          <h2>A quick lunch</h2>
+          <p>Kebab, börek, pizza by the slice and snack bars along the market — fast, filling and good value.</p>
+          <div class="cards cards--inline" data-place-list data-q="kebab|fast food|pizza" data-limit="3"></div>
+
+          <h2>Sit-down dinner</h2>
+          <p>Restaurants range from Austrian classics to Turkish, Balkan, Italian and Asian kitchens.</p>
+          <div class="cards cards--inline" data-place-list data-cat="eat" data-q="restaurant" data-limit="3"></div>
+
+          <h2>A drink in the evening</h2>
+          <p>When the market closes, the square doesn't go quiet — bars and pubs around Yppenplatz stay busy into the
+            night.</p>
+          <div class="cards cards--inline" data-place-list data-cat="drink" data-limit="3"></div>
+
+          <p class="btn-row"><a class="btn" href="places.html?cat=eat">All places to eat</a>
+            <a class="btn btn--ghost" href="places.html?cat=drink">All bars</a></p>
+
+          <p class="article__sources">
+            Opening hours can change — check with the place before you go.
+            <a href="about.html#sources">About our sources</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="section section--paper">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">More guides</h2>
+            <a class="link-arrow" href="guide.html">All guides</a>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Brunnenmarkt: what to buy — Yppenplatz Wien</title>
+  <meta name="description"
+    content="What to buy at Brunnenmarkt in Vienna: fruit and vegetables, spices, bread, cheese and meat — and when to come for the best choice." />
+</head>
+
+<body data-page="guide">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <article class="article">
+        <header class="page-head">
+          <div class="container container--text">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="./">Yppenplatz Wien</a>
+              <a href="guide.html">Guide</a>
+              <span aria-current="page">Brunnenmarkt</span>
+            </nav>
+            <p class="eyebrow">Shopping · 3 min read</p>
+            <h1 class="page-head__title">Brunnenmarkt: what to buy</h1>
+            <p class="page-head__lead">
+              Vienna's longest street market is where the neighbourhood does its shopping. Here's what to look for.
+            </p>
+          </div>
+        </header>
+
+        <div class="container container--text article__body">
+          <h2>Fruit &amp; vegetables</h2>
+          <p>The heart of the market. Stalls sell seasonal produce, herbs by the bunch and plenty you won't find in a
+            supermarket. Prices are usually written on cardboard signs — compare a few stalls before you buy.</p>
+
+          <h2>Spices, olives &amp; dry goods</h2>
+          <p>Look for stalls and small shops with nuts, dried fruit, olives, pulses and spices sold by weight. Ask for a
+            small amount if you only want to try something.</p>
+
+          <h2>Bread &amp; pastries</h2>
+          <p>Bakeries around the market and the square bake flatbreads, simit, Austrian rolls and sweet pastries.</p>
+          <div class="cards cards--inline" data-place-list data-q="bakery" data-limit="3"></div>
+
+          <h2>Meat, cheese &amp; deli</h2>
+          <p>Butchers, cheese counters and delis sit along the market and in the side streets.</p>
+          <div class="cards cards--inline" data-place-list data-q="butcher|cheese|deli" data-limit="3"></div>
+
+          <h2>When to come</h2>
+          <ul>
+            <li><strong>Weekday mornings</strong> — fully stocked stalls and space to look around.</li>
+            <li><strong>Saturday</strong> — the liveliest day, with farmers selling on Yppenplatz.</li>
+            <li><strong>Late afternoon</strong> — some stalls lower their prices before closing.</li>
+            <li><strong>Sunday</strong> — the market is closed.</li>
+          </ul>
+          <p><a href="visit.html#hours">Market hours</a> · <a href="places.html?q=market">Market places in the directory</a></p>
+
+          <p class="article__sources">
+            Places come from OpenStreetMap; individual stalls are often not listed there.
+            <a href="about.html#add-business">Know a stall we're missing?</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="section section--paper">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">More guides</h2>
+            <a class="link-arrow" href="guide.html">All guides</a>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

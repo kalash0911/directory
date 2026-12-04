@@ -1,26 +1,70 @@
 .footer {
-  padding: 48px 0;
+  padding: 56px 0 32px;
   background: var(--ink);
   color: $footer-text;
   font-size: 14px;
-
-  &__inner {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 32px;
-
-    @include media('<tablet') {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-  }
 
   p {
     margin: 0;
   }
 
-  &__credits {
+  &__top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba($footer-text, 0.15);
+
+    @include media('<tablet') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 16px;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+
+    @include media('<tablet') {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__note {
+    max-width: 320px;
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      width: fit-content;
+      transition: color 0.2s;
+
+      &:hover {
+        color: var(--paper);
+      }
+    }
+  }
+
+  &__title {
+    margin: 0 0 4px;
+    font: 600 12px/1.4 var(--font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $footer-muted;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 24px;
     color: $footer-muted;
   }
 }

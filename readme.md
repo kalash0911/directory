@@ -42,12 +42,33 @@ the "About" section in `src/index.html`.
 
 ## Structure
 
+Pages (`src/*.html`, every file is built as its own page; shared parts in `src/templates/`):
+
 ```
-scripts/            data collectors (Node)
-src/data/           places.json — generated data
-src/js/main.ts      filters, cards, detail dialog, URL (#place=<id>)
-src/js/hours.ts     "open now" logic in the district's time zone
-src/js/map.ts       Leaflet map
-src/js/categories.ts category names, colours, icons
-src/styles/          SCSS: base/ (variables, global), layout/, components/, sections/
+index.html               home: search, quick links, categories, featured places, map preview, guides, FAQ
+places.html              directory: search, category chips, "open now", sort, cards + map (?q= &cat= &open=1)
+map.html                 full-screen map with category filter (?cat= &open=1)
+guide.html               guide index; guide-*.html — articles with live place lists from the data
+visit.html               getting here: transport, market hours, parking, FAQ
+about.html               about, data & photo sources, add your business, privacy
 ```
+
+Scripts:
+
+```
+scripts/                 data collectors (Node): collect-osm, collect-mapillary
+src/data/places.json     generated data
+src/js/core.ts           data, search, card rendering, TOP places
+src/js/dialog.ts         place dialog (#place=<id> in the URL, works on every page)
+src/js/chips.ts          scrollable category chip row
+src/js/site.ts           shared page chrome: nav, mobile menu, footer credits
+src/js/pages/*.ts        one entry script per page type (home, places, map, content)
+src/js/hours.ts          "open now" logic in the district's time zone
+src/js/map.ts            Leaflet map
+src/js/featured.ts       TOP places
+src/styles/              SCSS: base/ (variables, globals), layout/, components/, sections/
+```
+
+In guide pages, a list of places is declared right in the HTML, e.g.
+`<div class="cards cards--inline" data-place-list data-cat="cafe" data-q="bakery|cheese" data-limit="3"></div>`
+(see `src/js/pages/content.ts`).

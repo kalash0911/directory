@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>All places around Yppenplatz — Yppenplatz Wien</title>
+  <meta name="description"
+    content="Restaurants, cafés, bars, shops, market stalls and services around Yppenplatz and Brunnenmarkt, 1160 Vienna — with search, categories and opening hours." />
+</head>
+
+<body data-page="places">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <section class="page-head page-head--compact">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./">Yppenplatz Wien</a>
+            <span aria-current="page">Places</span>
+          </nav>
+          <h1 class="page-head__title">Shops, restaurants &amp; services around Yppenplatz</h1>
+          <p class="page-head__lead">
+            <strong data-total>0</strong> places within <span data-radius>450</span> m of the square.
+            Looking for something open late? See <a href="visit.html#hours">market &amp; opening hours</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="directory" id="directory">
+        <div class="toolbar">
+          <div class="container toolbar__inner">
+            <label class="search">
+              <span class="visually-hidden">Search places</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" placeholder="Search by name, type, street…" data-search autocomplete="off" />
+            </label>
+            {{> chip-row }}
+            <div class="toolbar__actions">
+              <label class="toggle">
+                <input type="checkbox" data-open-now />
+                <span class="toggle__track" aria-hidden="true"></span>
+                <span>Open now</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="container directory__body">
+          <p class="results-meta" data-results-meta aria-live="polite"></p>
+          <div class="cards" data-cards></div>
+          <div class="empty" data-empty hidden>
+            <h3>Nothing found</h3>
+            <p>Try another word or clear the filters.</p>
+            <button class="btn" type="button" data-reset>Clear filters</button>
+          </div>
+          <div class="more">
+            <button class="btn" type="button" data-more hidden>Show more</button>
+          </div>
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/places.ts"></script>
+</body>
+
+</html>

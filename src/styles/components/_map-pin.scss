@@ -1,0 +1,84 @@
+// Map pins (src/js/map.ts): a small category-coloured dot that grows into a photo circle
+// on hover or when highlighted (.is-active) from a card / the place dialog.
+
+$pin-size: 12px;
+$pin-open-size: 88px;
+
+// Leaflet's divIcon wrapper — zero-sized, sitting exactly on the coordinate.
+.leaflet-marker-icon.pin-icon {
+  border: 0;
+  background: none;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $pin-size;
+  height: $pin-size;
+  overflow: hidden;
+  border: 1.5px solid var(--card);
+  border-radius: 50%;
+  background: var(--cat);
+  box-shadow: 0 1px 2px rgba($ink, 0.25);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition:
+    width 0.25s var(--ease-out),
+    height 0.25s var(--ease-out),
+    border-width 0.25s var(--ease-out),
+    box-shadow 0.25s;
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.2s 0.05s;
+
+    background: var(--cat);
+  }
+
+  // Photo fills the circle (cropped). img.pin__photo beats leaflet.css
+  // `.leaflet-container .leaflet-marker-pane img { width: auto }`.
+  & img.pin__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__icon {
+    width: 46%;
+    color: #fff;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .pin-icon:hover &,
+  &.is-active {
+    width: $pin-open-size;
+    height: $pin-open-size;
+    border-width: 3px;
+    box-shadow:
+      0 0 0 2px var(--cat),
+      0 10px 24px -6px rgba($ink, 0.45);
+
+    .pin__media {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .pin__media {
+    transition: none;
+  }
+}

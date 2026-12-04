@@ -2,125 +2,167 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yppenplatz Wien — Local Directory</title>
+  {{> head }}
+  <title>Yppenplatz Wien — Local guide to Yppenplatz &amp; Brunnenmarkt</title>
   <meta name="description"
-    content="Every restaurant, market stall, café, shop and service around Yppenplatz and Brunnenmarkt in Vienna's 16th district." />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#f5efe4">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.scss">
+    content="Every restaurant, market stall, café, shop and service around Yppenplatz and Brunnenmarkt in Vienna's 16th district — with opening hours, map and tips for your visit." />
 </head>
 
-<body>
+<body data-page="home">
   <div id="wrapper">
     {{> header }}
-    <main>
-      <section class="hero" id="top">
-        <div class="container">
-          <p class="hero__eyebrow"><span data-area-city>Vienna</span> · Ottakring · 16th district</p>
-          <h1 class="hero__title">Everything around <em data-area-name>Yppenplatz</em></h1>
-          <p class="hero__lead">
-            <strong data-total>0</strong> places within a five-minute walk — market stalls, restaurants, cafés, bars,
-            shops and everyday services around Yppenplatz and Brunnenmarkt.
-          </p>
-          <ul class="category-tiles" data-category-tiles></ul>
-        </div>
-      </section>
+    <main id="main">
 
-      <section class="directory" id="directory">
-        <div class="toolbar" data-toolbar>
-          <div class="container toolbar__inner">
-            <label class="search">
-              <span class="visually-hidden">Search places</span>
+      <!-- 1. Hero: title, search -->
+      <section class="hero hero--image">
+        <div class="hero__bg" aria-hidden="true">
+          <img src="/images/hero.webp" srcset="/images/hero-sm.webp 900w, /images/hero.webp 1600w" sizes="100vw"
+            alt="" fetchpriority="high" decoding="async" />
+        </div>
+        <p class="hero__credit">
+          Photo: <a href="https://commons.wikimedia.org/wiki/File:Yppenmarkt_01.jpg" target="_blank" rel="noopener">Peter Gugerell</a>, public domain
+        </p>
+        <div class="container hero__inner">
+          <p class="eyebrow"><span data-area-city>Vienna</span> · Ottakring · 16th district</p>
+          <h1 class="hero__title"><em data-area-name>Yppenplatz</em> Vienna</h1>
+          <p class="hero__lead">
+            Brunnenmarkt stalls, cafés on the square, bakeries, bars and everyday services —
+            <strong data-total>0</strong> places within a five-minute walk.
+          </p>
+
+          <form class="hero-search" action="places.html" method="get" role="search">
+            <label class="search search--large">
+              <span class="visually-hidden">Find a place, dish or service</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
-              <input type="search" placeholder="Search by name, type, street…" data-search autocomplete="off" />
+              <input type="search" name="q" placeholder="Find a place, dish or service…" autocomplete="off" />
             </label>
-            <div class="chips-wrap" data-chips-wrap>
-              <button class="chips-arrow chips-arrow--prev" type="button" data-chips-prev aria-label="Scroll categories left" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
-              </button>
-              <div class="chips" data-chips role="toolbar" aria-label="Filter by category"></div>
-              <button class="chips-arrow chips-arrow--next" type="button" data-chips-next aria-label="Scroll categories right" tabindex="-1">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
-              </button>
-            </div>
-            <div class="toolbar__actions">
-              <label class="toggle">
-                <input type="checkbox" data-open-now />
-                <span class="toggle__track" aria-hidden="true"></span>
-                <span>Open now</span>
-              </label>
-              <label class="select">
-                <span class="visually-hidden">Sort</span>
-                <select data-sort>
-                  <option value="name">A–Z</option>
-                  <option value="distance">Closest to the square</option>
-                </select>
-              </label>
-              <button class="btn btn--ghost map-switch" type="button" data-map-switch aria-pressed="false">Map</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="container directory__body">
-          <div class="directory__list">
-            <p class="results-meta" data-results-meta aria-live="polite"></p>
-            <div class="cards" data-cards></div>
-            <div class="empty" data-empty hidden>
-              <h3>Nothing found</h3>
-              <p>Try another word or clear the filters.</p>
-              <button class="btn" type="button" data-reset>Clear filters</button>
-            </div>
-            <div class="more">
-              <button class="btn" type="button" data-more hidden>Show more</button>
-            </div>
-          </div>
-          <aside class="directory__map" data-map-wrap>
-            <div class="map" id="map" data-map></div>
-          </aside>
+            <button class="btn" type="submit">Search</button>
+          </form>
         </div>
       </section>
 
-      <section class="about" id="about">
-        <div class="container about__inner">
-          <div>
-            <h2>About the neighbourhood</h2>
-            <p>
-              Yppenplatz sits at the end of Brunnenmarkt, the longest street market in Vienna. The square is lined with
-              cafés and restaurants, while the market stalls, bakeries, grocers and small workshops along Brunnengasse
-              make it one of the city's most lively and diverse corners.
-            </p>
+      <!-- 2. Categories -->
+      <section class="section section--tight">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">There's something here for everyone</h2>
+            <a class="link-arrow" href="places.html">All <span data-total>0</span> places</a>
           </div>
-          <div class="about__source">
-            <h3>About the data</h3>
+          <ul class="category-tiles" data-category-tiles></ul>
+        </div>
+      </section>
+
+      <!-- 3. Featured places -->
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <h2 class="section__title">Places worth knowing</h2>
+              <p class="section__lead">A few favourites to start with — <span data-total>0</span> places to discover in
+                total.</p>
+            </div>
+            <a class="btn btn--ghost" href="places.html">Browse all places</a>
+          </div>
+          <div class="cards cards--home" data-featured></div>
+        </div>
+      </section>
+
+      <!-- 4. Map preview -->
+      <section class="section section--paper">
+        <div class="container map-teaser">
+          <div class="map-teaser__text">
+            <h2 class="section__title">The neighbourhood on a map</h2>
             <p>
-              Listings are collected automatically for a <span data-radius>450</span> m radius around the square and
-              updated regularly. Opening hours can change — check with the place before visiting.
+              Every place within <span data-radius>450</span> m of the square, coloured by category. Tap a dot to see
+              opening hours, contacts and directions.
             </p>
-            <p class="about__meta" data-source-meta></p>
+            <a class="btn" href="map.html">Open the full map</a>
+          </div>
+          <div class="map-teaser__map">
+            <div class="map" data-map></div>
           </div>
         </div>
       </section>
+
+      <!-- 5. Guide -->
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Ideas for your visit</h2>
+            <a class="link-arrow" href="guide.html">All guides</a>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      <!-- 6. Story -->
+      <section class="section section--ink">
+        <div class="container story">
+          <h2 class="story__title">Behind every stall are people.</h2>
+          <div class="story__text">
+            <p>
+              Greengrocers who have worked the same stall for decades, bakers who start before dawn, families who
+              brought recipes from Turkey, the Balkans, the Middle East and Asia — the area around Yppenplatz is one
+              of the most diverse corners of Vienna.
+            </p>
+            <p>
+              This guide is independent. We list every place we can find, so you can discover the small businesses
+              that make the neighbourhood what it is.
+            </p>
+            <a class="btn btn--light" href="places.html">Meet the local businesses</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Visit + FAQ -->
+      <section class="section">
+        <div class="container visit-block">
+          <div class="visit-block__info">
+            <h2 class="section__title">All that's left is to go.</h2>
+            <h3>Find us in Ottakring</h3>
+            <p>Yppenplatz &amp; Brunnenmarkt, 1160 Vienna — a few minutes' walk from the U6 stations
+              Josefstädter Straße and Thaliastraße.</p>
+            <div class="btn-row">
+              <a class="btn" href="visit.html">Plan your visit</a>
+              <a class="btn btn--ghost"
+                href="https://www.google.com/maps/dir/?api=1&destination=Yppenplatz%2C+1160+Wien" target="_blank"
+                rel="noopener">Directions</a>
+            </div>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>When is the best time to visit?</summary>
+              <p>Weekday mornings are calm and the stalls are fully stocked. Saturday is the busiest and liveliest
+                day, with farmers selling on Yppenplatz. The market is closed on Sundays, but many cafés stay open.</p>
+            </details>
+            <details>
+              <summary>Can I pay by card?</summary>
+              <p>Shops and cafés usually take cards, but many market stalls prefer cash — bring some euros.</p>
+            </details>
+            <details>
+              <summary>Is there parking?</summary>
+              <p>Parking is limited and the whole of Vienna is a short-stay parking zone on weekdays. Public transport
+                is by far the easiest way to get here. <a href="visit.html#parking">More about parking</a></p>
+            </details>
+            <details>
+              <summary>Are the opening hours up to date?</summary>
+              <p>Hours come from OpenStreetMap and are refreshed regularly, but they can change — check with the place
+                before a special trip. <a href="about.html#sources">About our data</a></p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {{> business-cta }}
     </main>
     {{> footer }}
   </div>
 
-  <dialog class="place-dialog" data-dialog aria-labelledby="dialog-title">
-    <div class="place-dialog__inner" data-dialog-body></div>
-  </dialog>
-
-  <script type="module" src="/js/main.ts"></script>
+  {{> dialog }}
+  <script type="module" src="/js/pages/home.ts"></script>
 </body>
 
 </html>

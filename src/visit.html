@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Getting to Yppenplatz &amp; Brunnenmarkt — Yppenplatz Wien</title>
+  <meta name="description"
+    content="How to get to Yppenplatz and Brunnenmarkt in Vienna: public transport, market hours, parking and practical tips." />
+</head>
+
+<body data-page="visit">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <header class="page-head">
+        <div class="container container--text">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./">Yppenplatz Wien</a>
+            <span aria-current="page">Getting here</span>
+          </nav>
+          <p class="eyebrow">Plan your visit</p>
+          <h1 class="page-head__title">How to get to Yppenplatz &amp; Brunnenmarkt</h1>
+          <nav class="anchor-nav" aria-label="On this page">
+            <a href="#transport">Public transport</a>
+            <a href="#hours">Market hours</a>
+            <a href="#parking">Parking &amp; bikes</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="container container--text article__body">
+        <h2 id="transport">Address &amp; public transport</h2>
+        <p><strong>Yppenplatz, 1160 Vienna</strong> — in Ottakring, the 16th district, just outside the Gürtel.</p>
+        <ul>
+          <li><strong>U6</strong> — Josefstädter Straße or Thaliastraße, then a few minutes' walk west.</li>
+          <li><strong>Tram 46</strong> — stops along Thaliastraße, a short walk from the market.</li>
+        </ul>
+        <p>Check live departures in the Wiener Linien app or at <a href="https://www.wienerlinien.at" target="_blank" rel="noopener">wienerlinien.at</a>.</p>
+        <p class="btn-row">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Yppenplatz%2C+1160+Wien&travelmode=transit" target="_blank" rel="noopener">Directions by public transport</a>
+          <a class="btn btn--ghost" href="map.html">Neighbourhood map</a>
+        </p>
+
+        <h2 id="hours">Market &amp; opening hours</h2>
+        <ul>
+          <li><strong>Brunnenmarkt</strong> — Monday to Saturday, from early morning; on Saturdays stalls close earlier
+            in the afternoon. Closed on Sundays and public holidays.</li>
+          <li><strong>Farmers' market on Yppenplatz</strong> — Saturday mornings.</li>
+          <li><strong>Cafés, restaurants &amp; bars</strong> — have their own hours; many are open on Sundays.</li>
+        </ul>
+        <p class="note">Individual stalls set their own hours. Check a place's card for its opening hours.</p>
+
+        <div data-place-block>
+          <h3>Open right now</h3>
+          <div class="cards cards--inline" data-place-list data-open="1" data-limit="3"></div>
+          <p><a href="places.html?open=1">All places open now</a></p>
+        </div>
+
+        <h2 id="parking">Parking &amp; bikes</h2>
+        <p>Parking near the market is scarce. All of Vienna is a short-stay parking zone on weekdays — check the
+          signs and pay with the city's parking app or a parking voucher. Public transport is far easier.</p>
+        <p>By bike: there are stands around the square. Take care in the market street when it's busy — walking your
+          bike is the polite option.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I pay by card?</summary>
+            <p>Shops and cafés usually take cards, many market stalls prefer cash.</p>
+          </details>
+          <details>
+            <summary>Is the area accessible?</summary>
+            <p>The market street and the square are flat. Some shops have a step at the entrance — places marked
+              "Wheelchair accessible" in their card have step-free access according to OpenStreetMap.</p>
+          </details>
+          <details>
+            <summary>Is it good with children?</summary>
+            <p>Yes — the square has a playground and plenty of space, and the market is fun to explore.</p>
+          </details>
+          <details>
+            <summary>Where are the toilets?</summary>
+            <p>There are no public toilets at the market — cafés and restaurants are your best bet.</p>
+          </details>
+        </div>
+
+        <p class="article__sources">
+          Practical information is checked regularly but can change. Spotted a mistake?
+          <a href="about.html#add-business">Let us know</a>.
+        </p>
+      </div>
+
+      <section class="section section--paper">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">Before you go</h2>
+          </div>
+          {{> guide-cards }}
+        </div>
+      </section>
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

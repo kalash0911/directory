@@ -1,0 +1,70 @@
+// Map page: filter bar under the header + map filling the rest of the screen.
+
+.map-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+
+  &__bar {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  &__bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    @include media('<tablet') {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+
+    @include media('<tablet') {
+      display: none;
+    }
+  }
+
+  .chips-wrap {
+    flex: 1 1 auto;
+
+    @include media('<tablet') {
+      flex-basis: 100%;
+    }
+  }
+
+  &__map {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+
+    .map {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__meta {
+    position: absolute;
+    left: 12px;
+    bottom: 24px;
+    z-index: 500;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

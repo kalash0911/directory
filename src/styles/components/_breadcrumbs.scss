@@ -1,0 +1,27 @@
+// "Yppenplatz Wien / Guide / First visit"
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--muted);
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    &::after {
+      content: '/';
+      margin: 0 8px;
+      color: var(--line);
+    }
+  }
+}

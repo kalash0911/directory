@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Contact &amp; advertise — Yppenplatz Wien</title>
+  <meta name="description"
+    content="Add your business to Yppenplatz Wien, update your details or advertise to people visiting Yppenplatz and Brunnenmarkt in Vienna's 16th district." />
+</head>
+
+<body data-page="contact">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <header class="page-head">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./">Yppenplatz Wien</a>
+            <span aria-current="page">Contact</span>
+          </nav>
+          <h1 class="page-head__title">Get your business seen around Yppenplatz</h1>
+          <p class="page-head__lead">
+            Add your place for free, fix your details or advertise to people exploring the market and the square.
+            Tell us a little about your business and we'll get back to you within two working days.
+          </p>
+        </div>
+      </header>
+
+      <section class="section section--flush-top">
+        <div class="container contact">
+          <form class="contact-form" data-contact-form data-email="hello@yppenplatzwien.com" novalidate>
+            <fieldset class="form-group">
+              <legend class="form-group__title">About you</legend>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field__label">Your name <abbr title="required">*</abbr></span>
+                  <input type="text" name="name" autocomplete="name" required />
+                  <span class="field__error">Please enter your name.</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">Email <abbr title="required">*</abbr></span>
+                  <input type="email" name="email" autocomplete="email" required />
+                  <span class="field__error">Please enter a valid email address.</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">Phone <span class="field__hint">optional</span></span>
+                  <input type="tel" name="phone" autocomplete="tel" />
+                </label>
+                <label class="field">
+                  <span class="field__label">Your role</span>
+                  <select name="role">
+                    <option>Owner</option>
+                    <option>Manager / staff</option>
+                    <option>Agency / marketing</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend class="form-group__title">Your business</legend>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field__label">Business name <abbr title="required">*</abbr></span>
+                  <input type="text" name="business" autocomplete="organization" required />
+                  <span class="field__error">Please enter the name of your business.</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">Category</span>
+                  <select name="category" data-category-select>
+                    <option value="">Choose…</option>
+                  </select>
+                </label>
+                <label class="field field--wide">
+                  <span class="field__label">Address <abbr title="required">*</abbr></span>
+                  <input type="text" name="address" autocomplete="street-address" placeholder="e.g. Yppenplatz 4, 1160 Wien"
+                    required />
+                  <span class="field__error">Please enter the address.</span>
+                </label>
+                <label class="field field--wide">
+                  <span class="field__label">Website or Instagram <span class="field__hint">optional</span></span>
+                  <input type="text" name="website" inputmode="url" placeholder="https://… or @yourbusiness" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend class="form-group__title">What are you interested in?</legend>
+              <div class="check-pills">
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Free listing / update details" data-topic="listing" />
+                  <span>Free listing or update details</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Featured TOP placement" data-topic="ads" />
+                  <span>Featured “TOP” placement</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Banner on home page" data-topic="ads" />
+                  <span>Banner on the home page</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Sponsored guide article" />
+                  <span>Sponsored guide article</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Own photos" />
+                  <span>Add our own photos</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="interest" value="Something else" />
+                  <span>Something else</span>
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <label class="field">
+                  <span class="field__label">Monthly budget for advertising</span>
+                  <select name="budget">
+                    <option>Not sure yet</option>
+                    <option>Free listing only</option>
+                    <option>Up to €50</option>
+                    <option>€50–150</option>
+                    <option>€150–300</option>
+                    <option>More than €300</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">When would you like to start?</span>
+                  <select name="start">
+                    <option>As soon as possible</option>
+                    <option>Within a month</option>
+                    <option>In 1–3 months</option>
+                    <option>Just exploring</option>
+                  </select>
+                </label>
+                <label class="field field--wide">
+                  <span class="field__label">Message <span class="field__hint">optional</span></span>
+                  <textarea name="message" rows="5"
+                    placeholder="What should we add or change? What would you like to promote — a new menu, an event, a seasonal offer?"></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- spam trap: hidden from people, bots tend to fill it -->
+            <label class="visually-hidden" aria-hidden="true">
+              Leave this empty <input type="text" name="company_url" tabindex="-1" autocomplete="off" />
+            </label>
+
+            <label class="check">
+              <input type="checkbox" name="consent" required />
+              <span>I agree that my details are used to answer this request. See our
+                <a href="about.html#privacy">privacy note</a>. <abbr title="required">*</abbr></span>
+            </label>
+            <p class="field__error check__error">Please confirm to send the form.</p>
+
+            <div class="contact-form__submit">
+              <button class="btn" type="submit" data-submit>Send request</button>
+              <p class="contact-form__status" data-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="contact-success" data-success hidden tabindex="-1">
+            <h2>Thank you!</h2>
+            <p data-success-text>We've received your request and will get back to you within two working days.</p>
+            <a class="btn btn--ghost" href="places.html">Back to all places</a>
+          </div>
+
+          <aside class="contact-aside">
+            <div class="contact-aside__card">
+              <h2>How we can help</h2>
+              <ul class="contact-offers">
+                <li>
+                  <strong>Free listing</strong>
+                  Every business around the square can be listed for free — with address, opening hours and contacts.
+                </li>
+                <li>
+                  <strong>Featured “TOP” placement</strong>
+                  Your card shown first in its category and on the home page, with a highlighted frame.
+                </li>
+                <li>
+                  <strong>Banners &amp; sponsored articles</strong>
+                  Promote an opening, an event or a seasonal offer to people planning a visit.
+                </li>
+              </ul>
+            </div>
+            <div class="contact-aside__card contact-aside__card--plain">
+              <h2>Prefer email?</h2>
+              <p><a class="link-arrow" href="mailto:hello@yppenplatzwien.com">hello@yppenplatzwien.com</a></p>
+              <p class="contact-aside__note">Only want to fix opening hours? You can also
+                <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">edit them on
+                  OpenStreetMap</a> — we pick up changes automatically.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    {{> footer }}
+  </div>
+
+  <script type="module" src="/js/pages/contact.ts"></script>
+</body>
+
+</html>

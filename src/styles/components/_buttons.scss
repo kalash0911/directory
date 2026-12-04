@@ -37,3 +37,41 @@
     }
   }
 }
+
+// Light button on dark backgrounds (story section, business CTA).
+.btn--light {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+
+  &:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+}
+
+// "All places →" text link
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  &:hover::after {
+    transform: translateX(4px);
+  }
+}

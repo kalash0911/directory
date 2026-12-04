@@ -1,13 +1,21 @@
+<a class="skip-link" href="#main">Skip to content</a>
 <header id="header" class="header">
   <div class="container header__inner">
-    <a class="logo" href="#top" aria-label="Yppenplatz Wien — home">
+    <a class="logo" href="./" aria-label="Yppenplatz Wien — home">
       <span class="logo__mark" aria-hidden="true"></span>
       <span class="logo__text">Yppenplatz<span>Wien</span></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#directory">Directory</a>
-      <a href="#directory" data-nav-map>Map</a>
-      <a href="#about">About</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav">
+      <span class="visually-hidden">Menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Main" data-nav-menu>
+      <a href="places.html" data-nav="places">Places</a>
+      <a href="map.html" data-nav="map">Map</a>
+      <a href="guide.html" data-nav="guide">Guide</a>
+      <a href="visit.html" data-nav="visit">Getting here</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
     </nav>
   </div>
 </header>

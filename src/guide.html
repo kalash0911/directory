@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>Guide to Yppenplatz &amp; Brunnenmarkt — Yppenplatz Wien</title>
+  <meta name="description"
+    content="Short guides to Yppenplatz and Brunnenmarkt in Vienna: a first visit in 90 minutes, what to buy at the market, where to eat and everyday services." />
+</head>
+
+<body data-page="guide">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./">Yppenplatz Wien</a>
+            <span aria-current="page">Guide</span>
+          </nav>
+          <h1 class="page-head__title">Find a little inspiration</h1>
+          <p class="page-head__lead">
+            Short, practical guides to the market and the square — written for first-time visitors and new
+            neighbours alike.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          {{> guide-cards }}
+        </div>
+      </section>
+
+      <section class="section section--paper" data-place-block>
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <h2 class="section__title">Open right now</h2>
+              <p class="section__lead">A few places you can walk into at this moment.</p>
+            </div>
+            <a class="btn btn--ghost" href="places.html?open=1">All open places</a>
+          </div>
+          <div class="cards cards--inline" data-place-list data-open="1" data-limit="6"></div>
+        </div>
+      </section>
+
+      {{> business-cta }}
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

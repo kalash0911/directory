@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  {{> head }}
+  <title>About the guide &amp; our sources — Yppenplatz Wien</title>
+  <meta name="description"
+    content="About Yppenplatz Wien, an independent guide to Yppenplatz and Brunnenmarkt: where the data and photos come from, privacy and how to add your business." />
+</head>
+
+<body data-page="about">
+  <div id="wrapper">
+    {{> header }}
+    <main id="main">
+      <header class="page-head">
+        <div class="container container--text">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./">Yppenplatz Wien</a>
+            <span aria-current="page">About</span>
+          </nav>
+          <h1 class="page-head__title">About the guide</h1>
+          <p class="page-head__lead">
+            Yppenplatz Wien is an independent guide to the places around Yppenplatz and Brunnenmarkt in Vienna's 16th
+            district. It is not the official website of the market or of the businesses listed here.
+          </p>
+          <nav class="anchor-nav" aria-label="On this page">
+            <a href="#sources">Data &amp; sources</a>
+            <a href="#photos">Photos</a>
+            <a href="#add-business">Add your business</a>
+            <a href="#privacy">Privacy</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="container container--text article__body">
+        <h2>About the neighbourhood</h2>
+        <p>Yppenplatz sits at the end of Brunnenmarkt, the longest street market in Vienna. The square is lined with
+          cafés and restaurants, while the market stalls, bakeries, grocers and small workshops along Brunnengasse make
+          it one of the city's most lively and diverse corners.</p>
+
+        <h2 id="sources">Data &amp; sources</h2>
+        <p>The guide lists every place we can find within <span data-radius>450</span> m of the square. Listings are
+          collected automatically and refreshed regularly — last update: <strong data-updated>—</strong>.</p>
+        <ul>
+          <li><strong>Places, addresses, opening hours, contacts</strong> —
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>,
+            available under the Open Database Licence (ODbL).</li>
+          <li><strong>Map</strong> — © OpenStreetMap contributors, vector tiles by
+            <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ©
+            <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>.</li>
+        </ul>
+        <p class="note">Opening hours can change. If something is wrong, it's often fastest to fix it directly on
+          OpenStreetMap — or tell us below.</p>
+
+        <h2 id="photos">Photos</h2>
+        <p>Photos of places are street-level images from
+          <a href="https://www.mapillary.com" target="_blank" rel="noopener">Mapillary</a>, shared by its contributors
+          under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+          licence. They are resized and converted to WebP. The author of each photo is credited in the place's card.
+          Places without a suitable photo show an illustration with their initials instead.</p>
+        <p>The photo on the home page is <a href="https://commons.wikimedia.org/wiki/File:Yppenmarkt_01.jpg" target="_blank" rel="noopener">Yppenmarkt 01</a> by Peter Gugerell (Wikimedia Commons, public domain).</p>
+        <p>Business owners can send their own photos — see below.</p>
+
+        <h2 id="add-business">Add or update your business</h2>
+        <p>Is your business missing, are the opening hours wrong or would you like to show your own photos? Listing is
+          free. Send us the name and address of the business, what should change and — if you like — photos you have
+          the rights to.</p>
+        <p class="btn-row">
+          <a class="btn" href="contact.html?topic=listing">Contact us</a>
+          <a class="btn btn--ghost" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix it on OpenStreetMap</a>
+        </p>
+
+        <h2 id="privacy">Privacy</h2>
+        <p>This site doesn't use cookies, analytics or tracking. When you open the map, map tiles are loaded from
+          OpenFreeMap's servers; fonts are loaded from Google Fonts. Links to Google Maps and other sites open the
+          external service, where its own privacy policy applies.</p>
+
+        <h2>Contact</h2>
+        <p><a href="mailto:hello@yppenplatzwien.com">hello@yppenplatzwien.com</a></p>
+      </div>
+    </main>
+    {{> footer }}
+  </div>
+
+  {{> dialog }}
+  <script type="module" src="/js/pages/content.ts"></script>
+</body>
+
+</html>

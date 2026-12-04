@@ -1,0 +1,212 @@
+// Form fields: labelled inputs, selects, textareas, checkbox pills and consent checkbox.
+// Errors are shown only after a submit attempt (.was-validated on the form + .is-invalid on the field).
+
+.form-group {
+  min-width: 0;
+  margin: 0 0 36px;
+  padding: 0;
+
+  &__title {
+    margin: 0 0 18px;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+
+  @include media('<tablet') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  &--wide {
+    grid-column: 1 / -1;
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 600;
+
+    abbr[title] {
+      border: 0;
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  &__hint {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--card);
+    font: 15px/1.4 var(--font-body);
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &::placeholder {
+      color: rgba($muted, 0.7);
+    }
+
+    &:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba($ink, 0.08);
+    }
+  }
+
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1a17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    cursor: pointer;
+  }
+
+  textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  &__error {
+    display: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  &.is-invalid {
+    input,
+    select,
+    textarea {
+      border-color: var(--accent);
+    }
+
+    .field__error {
+      display: block;
+    }
+  }
+}
+
+// Multi-choice as toggleable pills.
+.check-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.check-pill {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+
+    &::before {
+      content: '+';
+      font-weight: 700;
+      color: var(--muted);
+    }
+  }
+
+  &:hover span {
+    border-color: var(--ink);
+  }
+
+  input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+
+    &::before {
+      content: '✓';
+      color: var(--paper);
+    }
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+// Single checkbox with text (consent).
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  abbr[title] {
+    border: 0;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  &.is-invalid {
+    color: var(--accent);
+  }
+}
+
+.check__error {
+  margin: 6px 0 0 32px;
+
+  .consent-missing & {
+    display: block;
+  }
+}

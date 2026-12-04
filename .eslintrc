@@ -19,6 +19,7 @@
     }
   },
   "rules": {
+    "import/no-unresolved": ["error", { "ignore": ["\\?(worker|url|raw|inline)"] }],
     "no-unused-vars": "off",
     "react/react-in-jsx-scope": "off",
     "@typescript-eslint/no-unused-vars": [

@@ -1,0 +1,130 @@
+// Contact page: enquiry form + side column with offers and direct email.
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 48px;
+  align-items: start;
+
+  @include media('<desktop') {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.contact-form {
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+
+  @include media('<tablet') {
+    padding: 24px 18px;
+  }
+
+  &__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+
+    .btn {
+      min-height: 54px;
+      padding: 0 32px;
+    }
+  }
+
+  &__status {
+    margin: 0;
+    font-size: 14px;
+    color: var(--accent);
+  }
+}
+
+.contact-success {
+  padding: 56px 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+
+  &:focus {
+    outline: none;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 40px;
+  }
+
+  p {
+    max-width: 460px;
+    margin: 0 auto 24px;
+    color: var(--muted);
+  }
+}
+
+.contact-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: grid;
+  gap: 16px;
+
+  @include media('<desktop') {
+    position: static;
+  }
+
+  &__card {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--paper);
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+    }
+
+    &--plain {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+
+      p {
+        margin: 0;
+      }
+
+      p + p {
+        margin-top: 12px;
+      }
+    }
+  }
+
+  &__note {
+    font-size: 14px;
+    color: var(--muted);
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+}
+
+.contact-offers {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: rgba($paper, 0.75);
+
+  strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 15px;
+    color: var(--paper);
+  }
+}

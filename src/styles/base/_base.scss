@@ -26,3 +26,8 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+// Anchored headings shouldn't hide under the sticky header.
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}

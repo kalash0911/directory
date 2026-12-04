@@ -1,0 +1,38 @@
+// Title block of inner pages: breadcrumbs, eyebrow, H1, lead.
+
+.page-head {
+  padding: 48px 0 40px;
+
+  @include media('<tablet') {
+    padding: 28px 0;
+  }
+
+  &--compact {
+    padding-bottom: 24px;
+  }
+
+  &__title {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(36px, 5.5vw, 68px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  &__lead {
+    max-width: 640px;
+    margin: 16px 0 0;
+    font-size: 18px;
+    color: var(--muted);
+
+    strong {
+      color: var(--ink);
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
