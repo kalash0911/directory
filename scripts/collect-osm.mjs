@@ -5,6 +5,7 @@ import {
   distanceMeters,
   loadConfig,
   parseOsmOpeningHours,
+  previousPlaces,
   titleCase,
   writePlaces,
 } from './lib.mjs';
@@ -73,6 +74,7 @@ function address(t) {
 }
 
 const data = await runQuery();
+const before = previousPlaces();
 const seen = new Set();
 const places = [];
 
@@ -97,8 +99,10 @@ for (const el of data.elements) {
   if (t.wheelchair === 'yes') tags.push('Wheelchair accessible');
 
   const name = t.name;
+  const id = `osm-${el.type}-${el.id}`;
+  const old = before.get(id);
   places.push({
-    id: `osm-${el.type}-${el.id}`,
+    id,
     source: 'osm',
     name,
     category,
@@ -115,10 +119,27 @@ for (const el of data.elements) {
     hoursText: null,
     hoursRaw: t.opening_hours || null,
     description: t.description || null,
-    photo: null,
-    photoCredit: null,
+    // keep the photo found last time (collect:mapillary only looks for places without one)
+    photo: old?.photo ?? null,
+    photoCredit: old?.photoCredit ?? null,
     tags: [...new Set(tags)].slice(0, 6),
   });
 }
+
+// Safety net for the automatic monthly run: an Overpass hiccup can return a partial result,
+// which would wipe half the site. Refuse big drops unless --force.
+if (before.size >= 20 && places.length < before.size * 0.7 && !process.argv.includes('--force')) {
+  console.error(`Only ${places.length} places found (was ${before.size}) — looks like an incomplete answer from Overpass.\n` +
+    'Nothing saved. Re-run later, or use --force if the drop is real (e.g. after making the radius smaller).');
+  process.exit(1);
+}
+
+// Places that vanished from OpenStreetMap are simply not in the new list; report the changes.
+const now = new Set(places.map((p) => p.id));
+const gone = [...before.values()].filter((p) => !now.has(p.id));
+const added = places.filter((p) => !before.has(p.id));
+if (before.size) console.log(`Changes since last run: +${added.length} new, -${gone.length} gone`);
+gone.slice(0, 20).forEach((p) => console.log(`  - ${p.name}`));
+added.slice(0, 20).forEach((p) => console.log(`  + ${p.name}`));
 
 writePlaces(config, places, 'osm', 'Data © OpenStreetMap contributors (ODbL)');

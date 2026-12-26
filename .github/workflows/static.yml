@@ -1,51 +1,91 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Builds the site and deploys it to GitHub Pages.
+#   - on every push to main
+#   - on the 1st of every month: first re-collects the places (OpenStreetMap + Mapillary photos),
+#     commits the new data (new places appear, closed ones disappear), then builds and deploys
+#   - manually: Actions → "Build & deploy" → Run workflow (tick "Refresh data" to re-collect too)
+#
+# Needs the repository secret MAPILLARY_TOKEN (Settings → Secrets and variables → Actions)
+# for photos of new places. Without it the data is still refreshed, just without new photos.
+name: Build & deploy
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ['main']
-
-  # Allows you to run this workflow manually from the Actions tab
+  schedule:
+    - cron: '0 4 1 * *' # 04:00 UTC on the 1st of every month
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Refresh data (re-collect places and photos)'
+        type: boolean
+        default: false
 
-# Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write # commit the refreshed data
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: 'pages'
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      REFRESH: ${{ github.event_name == 'schedule' || inputs.refresh == true }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
       - name: Set up Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
           cache: 'npm'
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Refresh places and photos
+        if: env.REFRESH == 'true'
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+        run: |
+          npm run collect:osm
+          if [ -n "$MAPILLARY_TOKEN" ]; then
+            npm run collect:mapillary
+          else
+            echo "::warning::MAPILLARY_TOKEN secret is not set — new places get no photo."
+          fi
+
+      - name: Commit refreshed data
+        if: env.REFRESH == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/places.json public/photos
+          if git diff --cached --quiet; then
+            echo "No changes in the data."
+          else
+            git commit -m "Monthly data update ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
       - name: Build
         run: npm run build
+
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload dist repository
           path: './dist'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

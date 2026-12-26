@@ -1,0 +1,23 @@
+{
+  "_help": "Settings of this district site. Change them and restart `npm run dev` (or push — the site rebuilds). See readme.md → 'Content & settings'.",
+  "slug": "yppenplatz-wien",
+  "siteName": "Yppenplatz Wien",
+  "brand": {
+    "main": "Yppenplatz",
+    "accent": "Wien"
+  },
+  "siteUrl": "https://kalash0911.github.io/directory",
+  "basePath": "/directory/",
+  "language": "en",
+  "contactEmail": "hello@yppenplatzwien.com",
+  "tagline": "An independent guide to the places around Yppenplatz & Brunnenmarkt, 1160 Vienna.",
+  "name": "Yppenplatz",
+  "city": "Vienna",
+  "country": "Austria",
+  "timeZone": "Europe/Vienna",
+  "center": {
+    "lat": 48.21345,
+    "lng": 16.33845
+  },
+  "radiusMeters": 250
+}

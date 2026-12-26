@@ -7,13 +7,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(__dirname, '..');
 export const DATA_FILE = path.join(ROOT, 'src', 'data', 'places.json');
 export const PHOTO_DIR = path.join(ROOT, 'public', 'photos');
+/** Hand-edited, per-district content: settings, place edits, own photos (see readme.md). */
+export const CONTENT_DIR = path.join(ROOT, 'content');
 
+/** content/site.config.json (or --config=path/to/other.json). */
 export function loadConfig() {
   const file = process.argv.find((a) => a.startsWith('--config='));
-  const configPath = file
-    ? path.resolve(file.split('=')[1])
-    : path.join(__dirname, 'area.config.json');
+  const configPath = file ? path.resolve(file.split('=')[1]) : path.join(CONTENT_DIR, 'site.config.json');
   return JSON.parse(fs.readFileSync(configPath, 'utf8'));
+}
+
+/** Places from the previous run, by id — so re-collecting keeps photos already found. */
+export function previousPlaces() {
+  try {
+    return new Map(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')).places.map((p) => [p.id, p]));
+  } catch {
+    return new Map();
+  }
 }
 
 /** Minimal .env loader (no dependency). */
@@ -50,7 +60,8 @@ export function boundsFromCircle(center, radius) {
 
 // ---------------------------------------------------------------- categories
 
-export const CATEGORIES = ['eat', 'cafe', 'drink', 'shop', 'health', 'services', 'culture', 'stay'];
+export const CATEGORY_LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'categories.json'), 'utf8'));
+export const CATEGORIES = CATEGORY_LIST.map((c) => c.key);
 
 export function categoryFromOsm(tags) {
   const { amenity, shop, tourism, leisure, office, craft, healthcare } = tags;
@@ -148,18 +159,11 @@ export function parseOsmOpeningHours(raw) {
 
 // ------------------------------------------------------------------- output
 
+/** Raw collected data → src/data/places.json (edits from content/ are applied later, by prepare.mjs). */
 export function writePlaces(config, places, source, attribution) {
   places.sort((a, b) => a.name.localeCompare(b.name));
   const out = {
-    area: {
-      slug: config.slug,
-      name: config.name,
-      city: config.city,
-      country: config.country,
-      timeZone: config.timeZone,
-      center: config.center,
-      radiusMeters: config.radiusMeters,
-    },
+    area: { center: config.center, radiusMeters: config.radiusMeters },
     source,
     attribution,
     collectedAt: new Date().toISOString(),

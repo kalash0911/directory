@@ -13,7 +13,7 @@ setupDialog({ onChange: (id) => map?.highlight(id) });
 renderTiles($('[data-category-tiles]'));
 
 /**
- * Featured grid: TOP places from featured.ts, then places with a photo and opening hours,
+ * Featured grid: TOP places (content/places.json → "featured"), then places with a photo and opening hours,
  * one per category in turn (closest to the square first), so the selection stays varied.
  * Only "visitor" categories — a dentist or an estate agent isn't a showcase.
  */

@@ -6,7 +6,7 @@
 //   - otherwise → the visitor's email app opens with a pre-filled message to data-email.
 // ?topic=listing / ?topic=ads pre-ticks the matching interests (links from the CTA band and footer).
 import { CATEGORIES } from '../categories';
-import { $ } from '../core';
+import { $, byId } from '../core';
 import { initSite } from '../site';
 
 initSite();
@@ -24,7 +24,16 @@ $('[data-category-select]').insertAdjacentHTML(
   CATEGORIES.map((c) => `<option>${c.label}</option>`).join('') + '<option>Other</option>',
 );
 
-const topic = new URLSearchParams(location.search).get('topic');
+const query = new URLSearchParams(location.search);
+const topic = query.get('topic');
+
+// "Suggest a change" on a place page → contact.html?place=<id>: pre-fill the business.
+const fromPlace = byId.get(query.get('place') || '');
+if (fromPlace) {
+  (form.elements.namedItem('business') as HTMLInputElement).value = fromPlace.name;
+  (form.elements.namedItem('address') as HTMLInputElement).value = fromPlace.address || '';
+  (form.elements.namedItem('message') as HTMLTextAreaElement).value = `Place: ${fromPlace.name} (${fromPlace.id})\n\n`;
+}
 if (topic) {
   form.querySelectorAll<HTMLInputElement>(`[data-topic="${CSS.escape(topic)}"]`).forEach((c) => (c.checked = true));
 }

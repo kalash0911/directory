@@ -17,7 +17,12 @@ export interface Period {
 
 export interface Place {
   id: string;
-  source: 'osm';
+  /** osm = collected automatically, manual = added in content/places.json */
+  source: 'osm' | 'manual';
+  /** URL part of the place page: place/<slug>/ (scripts/prepare.mjs) */
+  slug: string;
+  /** metres from the area centre */
+  distance: number;
   name: string;
   category: CategoryKey;
   type: string;
@@ -34,6 +39,7 @@ export interface Place {
   photo: string | null;
   photoCredit: { name: string; url: string }[] | null;
   tags: string[];
+  manual?: boolean;
 }
 
 export interface Dataset {
@@ -46,9 +52,10 @@ export interface Dataset {
     center: { lat: number; lng: number };
     radiusMeters: number;
   };
-  source: 'osm';
   attribution: string;
   collectedAt: string;
+  /** TOP places (ids or exact names) from content/places.json */
+  featured: string[];
   places: Place[];
 }
 

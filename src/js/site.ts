@@ -16,6 +16,16 @@ export function initSite() {
 
   setupFaq();
 
+  // Pages with <base href> (place pages): "#…" links would resolve to the home page — keep them in-page.
+  if (document.querySelector('base')) {
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      location.hash = a.getAttribute('href')!.slice(1);
+    });
+  }
+
   // Mobile menu. html.nav-open dims the page (see layout/_header.scss) and locks scrolling.
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');

@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/prepare.mjs && tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .ts",
     "collect:osm": "node scripts/collect-osm.mjs",
     "photos:optimize": "node scripts/optimize-photos.mjs",
-    "collect:mapillary": "node scripts/collect-mapillary.mjs"
+    "collect:mapillary": "node scripts/collect-mapillary.mjs",
+    "data:prepare": "node scripts/prepare.mjs",
+    "data:update": "npm run collect:osm && npm run collect:mapillary",
+    "photo:reject": "node scripts/collect-mapillary.mjs --reject"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.12",
@@ -19,6 +22,7 @@
     "eslint": "^8.52.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-import": "^2.29.0",
+    "handlebars": "^4.7.8",
     "prettier": "^3.0.3",
     "sass": "^1.69.5",
     "sharp": "^0.33.5",

@@ -1,0 +1,161 @@
+// Place page (src/layouts/place.hbs): photo + key facts, opening hours + map, nearby places.
+// Reuses .badge, .tags, .info, .hours (components/_place-dialog.scss) and .cards.
+
+.place-page {
+  padding: 32px 0 72px;
+
+  @include media('<tablet') {
+    padding: 20px 0 48px;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 24px;
+  }
+
+  &__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+
+    @include media('<desktop') {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  &__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    aspect-ratio: 4 / 3;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__placeholder {
+    height: 100%;
+    padding: 24px 28px;
+
+    .placeholder__initials {
+      font-size: clamp(96px, 14vw, 160px);
+    }
+
+    .placeholder__icon svg {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  // Photo source, bottom right corner of the photo.
+  &__credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 80%;
+    padding: 4px 10px;
+    border-top-left-radius: 10px;
+    background: rgba($ink, 0.55);
+    font-size: 11px;
+    color: rgba(#fff, 0.85);
+    backdrop-filter: blur(4px);
+
+    a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  &__title {
+    margin: 14px 0 6px;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  &__type {
+    margin: 0;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  &__status {
+    margin: 14px 0 0;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__desc {
+    margin: 18px 0 0;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .btn-row {
+    margin-top: 28px;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 48px;
+    margin-top: 64px;
+
+    @include media('<desktop') {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 48px;
+    }
+  }
+
+  &__h2 {
+    margin: 0 0 18px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  &__map-box {
+    height: 360px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+
+    @include media('<tablet') {
+      height: 300px;
+    }
+  }
+
+  &__nearby {
+    margin-top: 72px;
+
+    @include media('<tablet') {
+      margin-top: 48px;
+    }
+  }
+
+  &__edit {
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--muted);
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

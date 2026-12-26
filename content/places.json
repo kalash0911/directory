@@ -1,0 +1,24 @@
+{
+  "_help": "Manual changes on top of the automatically collected data. They survive every monthly update. Full guide: readme.md → 'Editing places'. Keys starting with _ are ignored.",
+
+  "featured": [
+    "osm-node-1705493524",
+    "osm-node-10773801505",
+    "osm-node-3636472609"
+  ],
+
+  "edits": {
+    "_example-osm-node-123456": {
+      "name": "Better name",
+      "description": "Short text shown on the place page.",
+      "photo": "my-photo.jpg",
+      "photoCredit": "Photo: the owner",
+      "hours": "Mo-Fr 08:00-18:00; Sa 09:00-14:00",
+      "phone": "+43 1 234 567",
+      "website": "https://example.com",
+      "hidden": false
+    }
+  },
+
+  "added": []
+}

@@ -1,8 +1,9 @@
 // Image placeholder for places without a photo: tinted panel with category icon + initials.
-// Used in cards (.card__media--placeholder) and the place dialog (.dialog-media--placeholder).
+// Used in cards (.card__media--placeholder), the place dialog (.dialog-media--placeholder) and place pages.
 
 .card__media.card__media--placeholder,
-.dialog-media.dialog-media--placeholder {
+.dialog-media.dialog-media--placeholder,
+.place-page__placeholder {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

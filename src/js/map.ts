@@ -16,6 +16,8 @@ export function createMap(
   el: HTMLElement,
   data: Dataset,
   onSelect: (id: string) => void,
+  /** Start zoomed in on this place (place page) instead of framing the whole area. */
+  initial?: Place,
 ): DirectoryMap {
   const { center, radiusMeters } = data.area;
   const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, minZoom: 13, maxZoom: 19 }).setView(
@@ -37,7 +39,8 @@ export function createMap(
     fill: false,
     interactive: false,
   }).addTo(map);
-  const fitArea = () => map.fitBounds(areaCircle.getBounds(), { padding: [12, 12] });
+  const fitArea = () =>
+    initial ? map.setView([initial.lat, initial.lng], 17) : map.fitBounds(areaCircle.getBounds(), { padding: [12, 12] });
   fitArea();
 
   // Keep the area framed while layout settles, until the user takes over.

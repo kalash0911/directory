@@ -1,6 +1,7 @@
-// Place dialog: opened by #place=<id> in the URL (cards link there), closed by Esc / backdrop / ×.
+// Place dialog — quick view: opened by #place=<id> in the URL (map pins), closed by Esc / backdrop / ×.
+// Cards link to the place's own page instead (place/<slug>/).
 import { CATEGORY_MAP } from './categories';
-import { $, area, byId, categoryBadge, esc, index, media, pageUrl, walkLabel } from './core';
+import { $, area, byId, categoryBadge, esc, index, media, pageUrl, placeUrl, walkLabel } from './core';
 import { nowIn, openStatus, weeklyHours } from './hours';
 import type { Place } from './types';
 
@@ -67,7 +68,8 @@ function render(p: Place) {
       <h3>Opening hours</h3>
       ${hours}
       <div class="dialog-actions">
-        <a class="btn" href="${esc(directions)}" target="_blank" rel="noopener">Directions</a>
+        <a class="btn" href="${placeUrl(p)}">Open page</a>
+        <a class="btn btn--ghost" href="${esc(directions)}" target="_blank" rel="noopener">Directions</a>
         ${p.mapsUrl ? `<a class="btn btn--ghost" href="${esc(p.mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}
         <a class="btn btn--ghost" href="${pageUrl('map', undefined, `#place=${encodeURIComponent(p.id)}`)}" data-show-on-map>Show on map</a>
       </div>

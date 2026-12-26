@@ -1,8 +1,8 @@
 // Shared data + rendering helpers used by every page.
-import rawData from '../data/places.json';
+// site-data.json = collected data + edits from content/places.json, built by scripts/prepare.mjs.
+import rawData from '../data/site-data.json';
 import { CATEGORIES, CATEGORY_MAP } from './categories';
 import { openStatus } from './hours';
-import { FEATURED } from './featured';
 import type { CategoryKey, Dataset, Place } from './types';
 
 export const data = rawData as unknown as Dataset;
@@ -27,17 +27,6 @@ export const normalize = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/ß/g, 'ss');
 
-function distance(p: { lat: number; lng: number }) {
-  const R = 6371000;
-  const rad = (d: number) => (d * Math.PI) / 180;
-  const dLat = rad(p.lat - area.center.lat);
-  const dLng = rad(p.lng - area.center.lng);
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(rad(area.center.lat)) * Math.cos(rad(p.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-
 export const walkLabel = (m: number) => (m < 60 ? 'On the square' : `${Math.max(1, Math.round(m / 80))} min walk`);
 
 const initials = (name: string) =>
@@ -52,6 +41,9 @@ const initials = (name: string) =>
 
 export const photoUrl = (p: Place) => (p.photo ? `${BASE}${p.photo}` : null);
 
+/** The place's own page (generated from src/layouts/place.hbs). */
+export const placeUrl = (p: Place) => `${BASE}place/${p.slug}/`;
+
 /** Link to a page of the site, e.g. pageUrl('places', { cat: 'eat' }). */
 export const pageUrl = (page: string, params?: Record<string, string>, hash = '') =>
   `${BASE}${page === 'home' ? '' : `${page}.html`}${params ? `?${new URLSearchParams(params)}` : ''}${hash}`;
@@ -64,7 +56,7 @@ export const index = new Map(
     p.id,
     {
       text: normalize([p.name, p.type, p.address, p.tags.join(' '), CATEGORY_MAP[p.category]?.label].join(' ')),
-      distance: distance(p),
+      distance: p.distance,
     },
   ]),
 );
@@ -85,9 +77,9 @@ export const isOpenNow = (p: Place) => {
   return s === 'open' || s === 'closing';
 };
 
-// TOP places from featured.ts → place id : position in the list.
+// TOP places from content/places.json → "featured" → place id : position in the list.
 export const featuredRank = new Map<string, number>();
-FEATURED.forEach((entry, i) => {
+data.featured.forEach((entry, i) => {
   const key = entry.trim();
   const byName = data.places.filter((p) => p.name.toLowerCase() === key.toLowerCase());
   const place = byId.get(key) ?? (byName.length === 1 ? byName[0] : undefined);
@@ -103,7 +95,7 @@ FEATURED.forEach((entry, i) => {
 });
 export const isFeatured = (p: Place) => featuredRank.has(p.id);
 
-/** TOP places first (in featured.ts order), the rest keep their order. */
+/** TOP places first (in content/places.json → "featured" order), the rest keep their order. */
 export function topFirst(list: Place[]) {
   const top = list.filter(isFeatured).sort((a, b) => featuredRank.get(a.id)! - featuredRank.get(b.id)!);
   return top.length ? [...top, ...list.filter((p) => !isFeatured(p))] : list;
@@ -142,11 +134,11 @@ export function media(p: Place, cls: string) {
 
 const topLabel = `<span class="top-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>Top</span>`;
 
-/** Place card. Clicking it sets #place=<id>, which opens the place dialog (see dialog.ts). */
+/** Place card — links to the place's own page. */
 export function card(p: Place) {
   const top = isFeatured(p);
   return `<article class="card${top ? ' card--top' : ''}" data-id="${esc(p.id)}">
-    <a class="card__link" href="#place=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}${top ? ' (Top place)' : ''}">
+    <a class="card__link" href="${placeUrl(p)}" aria-label="${esc(p.name)}${top ? ' (Top place)' : ''}">
       ${top ? topLabel : ''}
       ${media(p, 'card__media')}
       <div class="card__body">
