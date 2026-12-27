@@ -23,6 +23,7 @@ import {
   ROOT,
   distanceMeters,
   parseOsmOpeningHours,
+  readJsonc,
 } from './lib.mjs';
 import { saveWebp } from './photos.mjs';
 
@@ -39,7 +40,7 @@ const EDITABLE = [
   'lat', 'lng', 'tags', 'photo', 'photoCredit', 'hours', 'slug',
 ];
 
-const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
+const readJson = readJsonc; // content files may contain comments
 const isMeta = (key) => key.startsWith('_');
 
 /** "Café Günther & Co." → "cafe-gunther-co" */
@@ -167,9 +168,15 @@ async function buildData(site, raw, content, log) {
   // Radius: shrinking it in site.config.json takes effect at once; growing it needs `npm run collect:osm`.
   places = places.filter((p) => {
     if (hidden.has(p.id)) return false;
+    if (!ctx.categories.has(p.category)) return false; // category removed from categories.json
     p.distance = Math.round(distanceMeters(site.center, p));
     return p.manual || p.distance <= site.radiusMeters;
   });
+
+  // The page and cards already write "Photo:" before the credit — don't repeat it.
+  for (const p of places) {
+    p.photoCredit?.forEach((c) => (c.name = c.name.replace(/^\s*(photo|foto)\s*:\s*/i, '')));
+  }
 
   // Slugs: stable, unique. An edit can pin one ("slug": "…").
   const used = new Set();
@@ -253,7 +260,7 @@ function pageContext(site, place, data, catMap) {
     ogImage: place.photo ? absolute(site, place.photo) : null,
     photoSm: place.photo?.endsWith('.webp') ? place.photo.replace(/\.webp$/, '-sm.webp') : null,
     initials: place.name.replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
-    walk: walkLabel(place.distance),
+    walk: place.distance < 60 ? `On ${site.name}` : `${walkLabel(place.distance)} from ${site.name}`,
     phoneHref: place.phone ? place.phone.replace(/[^\d+]/g, '') : null,
     websiteLabel: place.website ? hostname(place.website) : null,
     directions,
@@ -318,7 +325,19 @@ ${urls.map((u) => `  <url><loc>${absolute(site, u)}</loc><lastmod>${lastmod}</la
 // --------------------------------------------------------------------- main
 
 export function loadSite() {
-  return readJson(path.join(CONTENT_DIR, 'site.config.json'));
+  const site = readJson(path.join(CONTENT_DIR, 'site.config.json'));
+  // ads.on → templates render the ad slots (real AdSense when client is set, grey boxes when showPlaceholders)
+  site.ads = { client: '', showPlaceholders: false, slots: {}, ...site.ads };
+  site.ads.on = Boolean(site.ads.client || site.ads.showPlaceholders);
+  return site;
+}
+
+/** public/ads.txt — required by AdSense; written only when a publisher id is set. */
+function buildAdsTxt(site) {
+  const file = path.join(ROOT, 'public', 'ads.txt');
+  const pub = site.ads.client.replace(/^ca-/, '');
+  if (pub) writeIfChanged(file, `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`);
+  else if (fs.existsSync(file)) fs.unlinkSync(file);
 }
 
 export async function prepare({ quiet = false } = {}) {
@@ -332,6 +351,7 @@ export async function prepare({ quiet = false } = {}) {
   writeIfChanged(OUT_DATA, JSON.stringify(data));
   const { written, removed } = buildPages(site, data);
   buildSitemap(site, data);
+  buildAdsTxt(site);
 
   log.info(
     `${data.places.length} places → ${written} page(s) updated${removed ? `, ${removed} removed` : ''} (${Date.now() - started} ms)`,

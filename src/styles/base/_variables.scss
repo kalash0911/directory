@@ -97,6 +97,11 @@ $radius: 18px;
 $header-height: 68px;
 $toolbar-height: 76px;
 
+// Ads (components/_ad.scss)
+$ad-sidebar-width: 300px; // Google "half page" 300×600
+$ad-sidebar-height: 600px;
+$ad-feed-min-height: 250px; // in-feed ad (phones: 300×250)
+
 // Easing
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 

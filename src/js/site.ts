@@ -1,5 +1,6 @@
 // Runs on every page: area name/numbers in the markup, active nav item, footer credits.
 import { area, data } from './core';
+import { initAds } from './ads';
 import { setupFaq } from './faq';
 
 export function initSite() {
@@ -15,6 +16,7 @@ export function initSite() {
   });
 
   setupFaq();
+  initAds();
 
   // Pages with <base href> (place pages): "#…" links would resolve to the home page — keep them in-page.
   if (document.querySelector('base')) {

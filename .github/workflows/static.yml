@@ -1,6 +1,6 @@
 # Builds the site and deploys it to GitHub Pages.
 #   - on every push to main
-#   - on the 1st of every month: first re-collects the places (OpenStreetMap + Mapillary photos),
+#   - on the 1st of every month: first re-collects the places (OpenStreetMap + photos from the places' websites and Mapillary),
 #     commits the new data (new places appear, closed ones disappear), then builds and deploys
 #   - manually: Actions → "Build & deploy" → Run workflow (tick "Refresh data" to re-collect too)
 #
@@ -56,6 +56,7 @@ jobs:
           MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
         run: |
           npm run collect:osm
+          npm run collect:websites
           if [ -n "$MAPILLARY_TOKEN" ]; then
             npm run collect:mapillary
           else

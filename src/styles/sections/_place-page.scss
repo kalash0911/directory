@@ -1,5 +1,5 @@
 // Place page (src/layouts/place.hbs): photo + key facts, opening hours + map, nearby places.
-// Reuses .badge, .tags, .info, .hours (components/_place-dialog.scss) and .cards.
+// Reuses .badge, .info, .hours (components/_place-dialog.scss), .tags (components/_tags.scss) and .cards.
 
 .place-page {
   padding: 32px 0 72px;
@@ -96,13 +96,24 @@
   }
 
   &__desc {
-    margin: 18px 0 0;
+    margin: 0;
     font-size: 17px;
+    line-height: 1.65;
     color: var(--ink-soft);
+    white-space: pre-line; // line breaks from content/places.json ("\n") become paragraphs
   }
 
   .btn-row {
     margin-top: 28px;
+  }
+
+  // Ad banner between the head (photo + facts) and the details
+  .ad--banner {
+    margin-top: 48px;
+
+    @include media('<desktop') {
+      margin-top: 36px;
+    }
   }
 
   &__details {
@@ -116,6 +127,19 @@
       gap: 40px;
       margin-top: 48px;
     }
+
+    &--single {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Map: full width under hours + description
+  &__map {
+    margin-top: 64px;
+
+    @include media('<desktop') {
+      margin-top: 48px;
+    }
   }
 
   &__h2 {
@@ -126,7 +150,7 @@
   }
 
   &__map-box {
-    height: 360px;
+    height: 420px;
     margin-bottom: 14px;
     overflow: hidden;
     border: 1px solid var(--line);

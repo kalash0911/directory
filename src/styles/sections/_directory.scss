@@ -12,6 +12,20 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
+
+    // With the sidebar ad (wide screens): 3 card columns + the ad column instead of the 4th.
+    &--ad {
+      @include media('>=widescreen') {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) $ad-sidebar-width;
+        gap: 16px;
+        align-items: start;
+
+        .cards {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    }
   }
 }
 

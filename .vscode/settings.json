@@ -1,0 +1,6 @@
+{
+  // content/*.json are edited by hand and may contain comments (the build accepts them)
+  "files.associations": {
+    "**/content/*.json": "jsonc"
+  }
+}

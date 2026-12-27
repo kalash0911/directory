@@ -1,0 +1,31 @@
+// Place tags (content/places.json → "tags"): small outlined chips with a "#" in the category colour.
+// Used on the place page and in the quick-view dialog (both set --cat).
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-soft);
+
+    &::before {
+      content: '#';
+      margin-right: 2px;
+      font-weight: 700;
+      color: var(--cat, var(--muted));
+    }
+  }
+}

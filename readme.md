@@ -62,6 +62,8 @@ safety measure — run `npm run collect:osm -- --force` once.
 Edits are applied on top of the collected data on every build, so they **survive the monthly
 update**. Find a place's id on its page: "Suggest a change" link, or the quick-view address
 `…#place=osm-node-1705493524`.
+Files in `content/` may contain `//` comments and trailing commas — handy to switch an entry
+off temporarily: `// "osm-node-1705493524",`.
 
 ```jsonc
 {
@@ -102,13 +104,19 @@ of the photo. Only use photos you have the rights to (your own, or sent by the b
 
 ```sh
 npm run collect:osm         # places → src/data/places.json (no key needed)
+npm run collect:websites    # preview image from each place's own website (no key needed)
 npm run collect:mapillary   # facade photos for places without one (needs MAPILLARY_TOKEN in .env)
-npm run data:update         # both
+npm run data:update         # all three
 ```
 
 - **OpenStreetMap** (ODbL): name, type, address, opening hours, phone, website.
   Each run rebuilds the list: new places appear, places removed from OpenStreetMap disappear
   (their pages too). Photos already found are kept.
+- **Places' own websites**: the image the site offers for link previews (`og:image`, `twitter:image`,
+  Schema.org `image`). robots.txt is respected; logos, icons and flat graphics are filtered out, but
+  promo banners with text can slip through — remove them with `npm run photo:reject -- <id>` (the place
+  then gets a Mapillary photo). A website photo wins over Mapillary. Credit: "Photo: <domain>" linking
+  to the website. These images belong to the businesses: remove one at once if its owner asks.
 - **Mapillary** (CC BY-SA 4.0): a street-level photo taken 6–40 m away with the camera pointing
   at the place. Free token: mapillary.com → Dashboard → Developers → Register application →
   "Access Token", put `MAPILLARY_TOKEN=MLY|...` into `.env`.
@@ -133,6 +141,23 @@ every push to `main`, and can be started by hand (Actions → "Build & deploy" �
 "Refresh data"). For photos of new places, add the repository secret `MAPILLARY_TOKEN`
 (GitHub → Settings → Secrets and variables → Actions).
 
+## Ads (Google AdSense)
+
+Ad slots are ready in the templates; settings in `content/site.config.json` → `ads`:
+
+| Setting | |
+|---|---|
+| `client` | AdSense publisher id `ca-pub-…`. Empty = no real ads. |
+| `showPlaceholders` | `true` = grey demo boxes where the ads will be (while `client` is empty). |
+| `slots` | Ad unit id per slot: `places-sidebar` (300×600, sticky next to the places list, wide screens), `places-feed` (card-style block in the places list after the 6th and 18th card — phones and tablets, where the sidebar is hidden), `place-page` (responsive banner on every place page). |
+
+Going live: create the site and three ad units in AdSense, fill in `client` + `slots`, set
+`showPlaceholders` to `false`, restart `npm run dev` / push. `public/ads.txt` is generated
+automatically. In the EU a consent banner is required — turn on AdSense → Privacy & messaging
+(Google's own CMP), it is loaded by the same script.
+New slot: `{{> ad slot="my-slot" format="banner" size="728×90"}}` in a page/template + the id in `slots`.
+Code: [src/templates/ad.html](src/templates/ad.html), [src/js/ads.ts](src/js/ads.ts), [src/styles/components/_ad.scss](src/styles/components/_ad.scss).
+
 ## A site for another district
 
 1. Copy the repository.
@@ -140,6 +165,8 @@ every push to `main`, and can be started by hand (Actions → "Build & deploy" �
 3. `content/places.json` — empty `featured`, `edits`, `added`; delete files in `content/photos/`
    and `content/photo-rejects.json`.
 4. Delete `src/data/places.json` and `public/photos/*.webp`, then `npm run data:update`.
+   (After changing `center`/`radiusMeters` in an existing site: `npm run collect:osm -- --force` when
+   the radius got smaller, then `npm run collect:websites && npm run collect:mapillary`.)
 5. Design: colours, fonts, radii in `src/styles/base/_variables.scss`; components in
    `src/styles/components/`, page blocks in `src/styles/sections/`.
 6. Texts written for this district: home page (`src/index.html`), guide articles
@@ -149,7 +176,7 @@ every push to `main`, and can be started by hand (Actions → "Build & deploy" �
 
 ```
 content/                 hand-edited content (see above)
-scripts/                 collect-osm, collect-mapillary (data), prepare (pages), lib, photos
+scripts/                 collect-osm, collect-websites, collect-mapillary (data), prepare (pages), lib, photos
 src/*.html               pages: index, places, map, guide + guide-*, visit, about, contact
 src/layouts/place.hbs    template of the place pages
 src/templates/           shared parts (header, footer, head, dialog…); {{site.*}} = site.config.json

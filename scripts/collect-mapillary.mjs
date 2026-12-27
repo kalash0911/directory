@@ -1,4 +1,5 @@
-// Place photos: street-level facade shots from Mapillary (free, CC BY-SA 4.0) — the only photo source.
+// Place photos: street-level facade shots from Mapillary (free, CC BY-SA 4.0), for places
+// without a photo from their own website (collect-websites).
 //
 //   1. put MAPILLARY_TOKEN=MLY|... into .env
 //      (mapillary.com → Dashboard → Developers → your app → "Access Token")
@@ -18,11 +19,12 @@
 //   2. content — for the best few, Mapillary's own segmentation (detections) is checked:
 //      a truck/car/bus or the recording car's bonnet in front, mostly sky or trees → worse;
 //      building facade and shop signs → better.
+// Places with a photo from their own website (collect-websites) are skipped — that photo wins.
 // Rejected images live in content/photo-rejects.json ({ placeId: [imageId, …] }) and are never picked again.
 // Photos → public/photos/<id>-mly.webp.
 import fs from 'fs';
 import path from 'path';
-import { CONTENT_DIR, DATA_FILE, PHOTO_DIR, distanceMeters, loadConfig, loadEnv, sleep } from './lib.mjs';
+import { CONTENT_DIR, DATA_FILE, PHOTO_DIR, distanceMeters, isWebsitePhoto, loadConfig, loadEnv, readJsonc, sleep } from './lib.mjs';
 import { coverage } from './mvt-area.mjs';
 import { saveWebp } from './photos.mjs';
 
@@ -60,7 +62,7 @@ const isMapillary = (p) => p.photoCredit?.some((c) => c.url?.includes('mapillary
 const currentImageId = (p) => p.photoCredit?.map((c) => c.url?.match(/pKey=(\d+)/)?.[1]).find(Boolean);
 
 // ---------- rejects ----------
-const rejects = fs.existsSync(REJECTS_FILE) ? JSON.parse(fs.readFileSync(REJECTS_FILE, 'utf8')) : {};
+const rejects = readJsonc(REJECTS_FILE, {});
 const rejected = (placeId, imageId) => (rejects[placeId] || []).includes(String(imageId));
 
 // ---------- geometry ----------
@@ -206,16 +208,21 @@ if (rejectMode) {
       console.error(`Unknown place id: ${id}`);
       process.exit(1);
     }
-    const img = currentImageId(place);
+    // website photo → never take one from that website again; Mapillary photo → blocklist that image
+    const img = isWebsitePhoto(place) ? 'web' : currentImageId(place);
     if (img && !rejected(id, img)) rejects[id] = [...(rejects[id] || []), img];
+    if (img === 'web') {
+      place.photo = null;
+      place.photoCredit = null;
+    }
     only.add(id);
   }
   fs.writeFileSync(REJECTS_FILE, `${JSON.stringify(rejects, null, 2)}\n`);
   console.log(`Blocklisted the current photo of ${rejectIds.length} place(s) in content/photo-rejects.json.`);
 }
 
-const todo = data.places.filter((p) =>
-  only.size ? only.has(p.id) : refresh || !isMapillary(p) || rejected(p.id, currentImageId(p)),
+const todo = data.places.filter(
+  (p) => !isWebsitePhoto(p) && (only.size ? only.has(p.id) : refresh || !isMapillary(p) || rejected(p.id, currentImageId(p))),
 );
 console.log(`Looking for Mapillary photos for ${todo.length} of ${data.places.length} places…`);
 
@@ -251,9 +258,9 @@ for (const place of todo) {
   await sleep(150);
 }
 
-// Only Mapillary photos are kept (the only photo source).
+// Only Mapillary and website photos are kept (own photos come from content/ via prepare).
 for (const p of data.places) {
-  if (p.photo && !isMapillary(p)) {
+  if (p.photo && !isMapillary(p) && !isWebsitePhoto(p)) {
     p.photo = null;
     p.photoCredit = null;
   }

@@ -1,0 +1,15 @@
+{{!--
+  Ad slot. Usage: {{> ad slot="place-page" format="banner" size="728×90"}}
+  slot   — key in content/site.config.json → ads.slots (the AdSense ad unit id)
+  format — banner (responsive, full width) | sidebar (300×600, sticky, desktop only)
+           | feed (card-style block inside the places list, phones/tablets)
+  size   — only for the grey demo box
+  src/js/ads.ts turns it into a real AdSense unit when ads.client and the slot id are set.
+--}}
+{{#if site.ads.on}}
+<aside class="ad ad--{{format}}" aria-label="Advertisement" data-ad data-ad-format="{{format}}"
+  data-ad-client="{{site.ads.client}}" data-ad-slot="{{lookup site.ads.slots slot}}">
+  <span class="ad__label">Advertisement</span>
+  <div class="ad__box"><span class="ad__demo">Google Ads · {{size}}</span></div>
+</aside>
+{{/if}}

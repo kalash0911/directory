@@ -1,24 +1,57 @@
 {
   "_help": "Manual changes on top of the automatically collected data. They survive every monthly update. Full guide: readme.md → 'Editing places'. Keys starting with _ are ignored.",
-
   "featured": [
-    "osm-node-1705493524",
-    "osm-node-10773801505",
-    "osm-node-3636472609"
+    // "osm-node-1705493524"
+    "example-my-cafe"
   ],
-
   "edits": {
+    // Example with every field you can change (ignored: the key starts with "_").
+    // Copy the fields you need into an entry with the real place id; leave out what should stay as collected.
     "_example-osm-node-123456": {
-      "name": "Better name",
+      "name": "Better name", // title on cards, the page, the map
+      "type": "Bakery & café", // small line under the name
+      "category": "cafe", // eat | cafe | drink | shop | services | culture
       "description": "Short text shown on the place page.",
-      "photo": "my-photo.jpg",
-      "photoCredit": "Photo: the owner",
-      "hours": "Mo-Fr 08:00-18:00; Sa 09:00-14:00",
+      "address": "Yppenplatz 1, 1160 Wien",
       "phone": "+43 1 234 567",
       "website": "https://example.com",
-      "hidden": false
+      "hours": "Mo-Fr 08:00-18:00; Sa 09:00-14:00; Su off", // OSM opening_hours format
+      "photo": "my-photo.jpg", // file in content/photos/ (JPG/PNG/WebP)
+      "photoCredit": "Photo: the owner", // or { "name": "Photo: the owner", "url": "https://…" }
+      "tags": [
+        "breakfast",
+        "terrace"
+      ], // extra words for the search
+      "lat": 48.21348, // move the pin (both lat and lng)
+      "lng": 16.33523,
+      "slug": "better-name", // page address: /place/better-name/
+      "hidden": false // true = remove the place from the site
     }
   },
-
-  "added": []
+  // New places that are not on OpenStreetMap (or a sight, a market stand…).
+  // Required: id, name, category, lat, lng. Everything else is optional — the same fields as in "edits".
+  // id: any unique text (it never changes). Coordinates: right-click the spot in Google Maps → click the numbers to copy.
+  // Hand-added places are always shown, even outside the radius.
+  "added": [
+    {
+      "id": "example-my-cafe", // remove the "_" in a real entry
+      "name": "My Café",
+      "category": "cafe", // eat | cafe | drink | shop | services | culture
+      "lat": 48.21348,
+      "lng": 16.33523,
+      "type": "Café",
+      "description": "Short text shown on the place page.",
+      "address": "Yppenplatz 1, 1160 Wien",
+      "phone": "+43 1 234 567",
+      "website": "https://example.com",
+      "hours": "Mo-Fr 08:00-18:00; Sa 09:00-14:00",
+      "photo": "my-cafe.jpg", // file in content/photos/
+      "photoCredit": "Photo: My Café",
+      "tags": [
+        "breakfast",
+        "breakfast1",
+        "breakfast2"
+      ]
+    }
+  ]
 }

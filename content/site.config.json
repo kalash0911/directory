@@ -16,8 +16,19 @@
   "country": "Austria",
   "timeZone": "Europe/Vienna",
   "center": {
-    "lat": 48.21345,
-    "lng": 16.33845
+    "lat": 48.21348,
+    "lng": 16.33523
   },
-  "radiusMeters": 250
+  "radiusMeters": 250,
+  // Google AdSense. While "client" is empty and "showPlaceholders" is true, grey demo boxes are shown.
+  // Going live: put your publisher id ("ca-pub-…") into client, an ad unit id per slot, set showPlaceholders to false.
+  "ads": {
+    "client": "",
+    "showPlaceholders": true,
+    "slots": {
+      "places-sidebar": "",
+      "places-feed": "",
+      "place-page": ""
+    }
+  }
 }

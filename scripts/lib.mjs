@@ -10,11 +10,37 @@ export const PHOTO_DIR = path.join(ROOT, 'public', 'photos');
 /** Hand-edited, per-district content: settings, place edits, own photos (see readme.md). */
 export const CONTENT_DIR = path.join(ROOT, 'content');
 
+/**
+ * JSON that people edit by hand (content/*.json): allows line (//) and block comments and trailing commas.
+ * "//" inside strings (URLs) is left alone.
+ */
+export function parseJsonc(text) {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      let j = i + 1;
+      while (j < text.length && text[j] !== '"') j += text[j] === '\\' ? 2 : 1;
+      out += text.slice(i, j + 1);
+      i = j;
+    } else if (c === '/' && text[i + 1] === '/') {
+      while (i < text.length && text[i] !== '\n') i++;
+      out += '\n';
+    } else if (c === '/' && text[i + 1] === '*') {
+      const end = text.indexOf('*/', i + 2);
+      i = end < 0 ? text.length : end + 1;
+    } else out += c;
+  }
+  return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1'));
+}
+
+export const readJsonc = (file, fallback) => (fs.existsSync(file) ? parseJsonc(fs.readFileSync(file, 'utf8')) : fallback);
+
 /** content/site.config.json (or --config=path/to/other.json). */
 export function loadConfig() {
   const file = process.argv.find((a) => a.startsWith('--config='));
   const configPath = file ? path.resolve(file.split('=')[1]) : path.join(CONTENT_DIR, 'site.config.json');
-  return JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  return readJsonc(configPath);
 }
 
 /** Places from the previous run, by id — so re-collecting keeps photos already found. */
@@ -63,6 +89,8 @@ export function boundsFromCircle(center, radius) {
 export const CATEGORY_LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'categories.json'), 'utf8'));
 export const CATEGORIES = CATEGORY_LIST.map((c) => c.key);
 
+// Maps OSM tags to a category. Only categories present in src/data/categories.json are collected —
+// delete a category there to drop those places from the site (e.g. 'health', 'stay').
 export function categoryFromOsm(tags) {
   const { amenity, shop, tourism, leisure, office, craft, healthcare } = tags;
   if (['cafe'].includes(amenity) || ['bakery', 'pastry', 'confectionery', 'coffee', 'tea', 'chocolate'].includes(shop)) return 'cafe';
@@ -178,3 +206,6 @@ export function writePlaces(config, places, source, attribution) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Photo picked from the place's own website (collect-websites) — Mapillary leaves those alone. */
+export const isWebsitePhoto = (p) => Boolean(p.photo && /-web\.webp$/.test(p.photo));

@@ -1,0 +1,78 @@
+// Ad slots (src/templates/ad.html). Space is reserved up front so the page doesn't jump when an ad loads.
+// Until AdSense is configured the box shows a grey "Google Ads · size" placeholder.
+
+.ad {
+  display: block;
+
+  &__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: repeating-linear-gradient(-45deg, #e2ddd3 0 12px, #dcd6cb 12px 24px);
+    color: #8f897e;
+  }
+
+  &__demo {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  // a real ad is loaded: no placeholder look
+  &.is-live &__box {
+    background: none;
+  }
+
+  // Full-width responsive banner (728×90 on desktop, ~320×100 on phones)
+  &--banner &__box {
+    min-height: 90px;
+
+    @include media('<tablet') {
+      min-height: 100px;
+    }
+  }
+
+  // Sticky 300×600 next to the places list — wide screens only (needs the room of the 4th card column)
+  &--sidebar {
+    position: sticky;
+    top: calc(var(--header-h) + var(--toolbar-h) + 24px);
+    width: $ad-sidebar-width;
+    margin-top: calc(1.5em + 16px); // align with the first card row (below the results line)
+
+    @include media('<widescreen') {
+      display: none;
+    }
+  }
+
+  &--sidebar &__box {
+    height: $ad-sidebar-height;
+  }
+
+  // Card-style block inside the places list (phones/tablets): a full grid row, framed like a card
+  &--feed {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+
+    @include media('>=widescreen') {
+      display: none; // the sidebar ad is shown there
+    }
+  }
+
+  &--feed &__box {
+    min-height: $ad-feed-min-height;
+  }
+}

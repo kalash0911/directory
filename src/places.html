@@ -48,17 +48,24 @@
           </div>
         </div>
 
-        <div class="container directory__body">
-          <p class="results-meta" data-results-meta aria-live="polite"></p>
-          <div class="cards" data-cards></div>
-          <div class="empty" data-empty hidden>
-            <h3>Nothing found</h3>
-            <p>Try another word or clear the filters.</p>
-            <button class="btn" type="button" data-reset>Clear filters</button>
+        <div class="container directory__body{{#if site.ads.on}} directory__body--ad{{/if}}">
+          <div class="directory__main">
+            <p class="results-meta" data-results-meta aria-live="polite"></p>
+            <div class="cards" data-cards></div>
+            <div class="empty" data-empty hidden>
+              <h3>Nothing found</h3>
+              <p>Try another word or clear the filters.</p>
+              <button class="btn" type="button" data-reset>Clear filters</button>
+            </div>
+            <div class="more">
+              <button class="btn" type="button" data-more hidden>Show more</button>
+            </div>
           </div>
-          <div class="more">
-            <button class="btn" type="button" data-more hidden>Show more</button>
-          </div>
+          {{> ad slot="places-sidebar" format="sidebar" size="300×600"}}
+          {{#if site.ads.on}}
+          <!-- in-feed ad: inserted by places.ts after the 6th and 18th card when the sidebar ad is hidden (phones, tablets) -->
+          <template data-ad-feed>{{> ad slot="places-feed" format="feed" size="300×250"}}</template>
+          {{/if}}
         </div>
       </section>
 

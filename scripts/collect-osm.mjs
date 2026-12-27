@@ -1,6 +1,7 @@
 // Collects named businesses/services in the configured area from OpenStreetMap
 // (Overpass API). Free, no key needed: npm run collect:osm
 import {
+  CATEGORIES,
   categoryFromOsm,
   distanceMeters,
   loadConfig,
@@ -83,7 +84,7 @@ for (const el of data.elements) {
   if (SKIP_AMENITY.has(t.amenity) && !t.shop) continue;
   if (t.tourism === 'artwork' || t.shop === 'erotic' || t.shop === 'vending_machine') continue;
   const category = categoryFromOsm(t);
-  if (!category) continue;
+  if (!category || !CATEGORIES.includes(category)) continue; // categories not in categories.json are not listed
   const pos = el.type === 'node' ? { lat: el.lat, lng: el.lon } : { lat: el.center?.lat, lng: el.center?.lon };
   if (pos.lat == null || distanceMeters(config.center, pos) > r) continue;
   const dedupeKey = `${t.name.toLowerCase()}|${pos.lat.toFixed(4)}|${pos.lng.toFixed(4)}`;

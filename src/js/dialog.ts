@@ -45,7 +45,7 @@ function render(p: Place) {
       ? `<p class="hours-raw">${esc(p.hoursRaw.replace(/"/g, ''))}</p>`
       : `<p class="muted">No opening hours listed.</p>`;
 
-  const credit = p.photoCredit?.length
+  const credit = p.photo && p.photoCredit?.length
     ? `<p class="photo-credit">Photo: ${p.photoCredit
         .map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a>`)
         .join(', ')}</p>`

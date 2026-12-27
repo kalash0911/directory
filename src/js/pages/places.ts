@@ -2,6 +2,7 @@
 // Filters live in the URL (?q=…&cat=…&open=1), so other pages can link to a filtered list.
 import { CATEGORY_MAP } from '../categories';
 import { setupChipRow } from '../chips';
+import { initAds } from '../ads';
 import { $, card, data, isCategory, isOpenNow, matchesQuery, topFirst } from '../core';
 import { setupDialog } from '../dialog';
 import { initSite } from '../site';
@@ -39,12 +40,36 @@ function syncUrl() {
   history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
 }
 
+// ------------------------------------------------------------------- in-feed ads
+// Where the sidebar ad is hidden (below 1200px), a card-style ad goes after the 6th and 18th card.
+// The position is rounded up to a full row, so the ad never leaves holes in the grid.
+const feedAd = document.querySelector<HTMLTemplateElement>('template[data-ad-feed]');
+const FEED_AFTER = [6, 18];
+const sidebarAd = document.querySelector<HTMLElement>('.ad--sidebar');
+const gridColumns = (grid: HTMLElement) => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+const feedLayout = (grid: HTMLElement) => (sidebarAd?.offsetParent ? 'sidebar' : `feed-${gridColumns(grid)}`);
+
+function insertFeedAds(grid: HTMLElement) {
+  if (!feedAd || sidebarAd?.offsetParent) return;
+  const cols = gridColumns(grid);
+  const cards = [...grid.children];
+  for (const n of [...FEED_AFTER].reverse()) {
+    const at = Math.ceil(n / cols) * cols;
+    if (cards.length > at) cards[at - 1].after(feedAd.content.cloneNode(true));
+  }
+  initAds(grid);
+}
+
 const chips = setupChipRow($('[data-chips-wrap]'), (cat) => setCategory(cat));
 
+let lastLayout = '';
 function render() {
   const list = filtered();
   const shown = list.slice(0, state.limit);
-  $('[data-cards]').innerHTML = shown.map(card).join('');
+  const grid = $('[data-cards]');
+  grid.innerHTML = shown.map(card).join('');
+  insertFeedAds(grid);
+  lastLayout = feedLayout(grid);
   $('[data-empty]').hidden = list.length > 0;
   $('[data-more]').hidden = list.length <= state.limit;
   $('[data-more]').textContent = `Show more (${list.length - shown.length})`;
@@ -86,6 +111,15 @@ openNow.addEventListener('change', () => {
   state.openNow = openNow.checked;
   state.limit = PAGE_SIZE;
   render();
+});
+
+// re-place the in-feed ads when the number of columns changes (rotation, resizing)
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => {
+    if (feedAd && feedLayout($('[data-cards]')) !== lastLayout) render();
+  }, 200);
 });
 
 $('[data-more]').addEventListener('click', () => {

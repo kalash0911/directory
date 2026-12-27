@@ -3,10 +3,8 @@ export type CategoryKey =
   | 'cafe'
   | 'drink'
   | 'shop'
-  | 'health'
   | 'services'
-  | 'culture'
-  | 'stay';
+  | 'culture';
 
 /** d = weekday (0 = Sunday), o/c = minutes after that day's midnight (c may exceed 1440). */
 export interface Period {

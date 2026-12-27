@@ -43,11 +43,11 @@
               <span class="placeholder__initials">{{initials}}</span>
             </div>
             {{/if}}
-            {{#if place.photoCredit}}
+            {{#if place.photo}}{{#if place.photoCredit}}
             <figcaption class="place-page__credit">Photo:
               {{#each place.photoCredit}}{{#if url}}<a href="{{url}}" target="_blank" rel="noopener">{{name}}</a>{{else}}{{name}}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}
             </figcaption>
-            {{/if}}
+            {{/if}}{{/if}}
           </figure>
 
           <div class="place-page__info">
@@ -55,14 +55,13 @@
             <h1 class="place-page__title">{{place.name}}</h1>
             {{#if place.type}}<p class="place-page__type">{{place.type}}</p>{{/if}}
             <p class="place-page__status" data-place-status></p>
-            {{#if place.description}}<p class="place-page__desc">{{place.description}}</p>{{/if}}
             {{#if place.tags.length}}
             <ul class="tags">{{#each place.tags}}<li>{{this}}</li>{{/each}}</ul>
             {{/if}}
 
             <ul class="info">
               {{#if place.address}}<li><span>Address</span>{{place.address}}</li>{{/if}}
-              <li><span>Distance</span>{{walk}} from {{site.name}}</li>
+              <li><span>Distance</span>{{walk}}</li>
               {{#if place.phone}}<li><span>Phone</span><a href="tel:{{phoneHref}}">{{place.phone}}</a></li>{{/if}}
               {{#if place.website}}<li><span>Website</span><a href="{{place.website}}" target="_blank" rel="noopener">{{websiteLabel}}</a></li>{{/if}}
             </ul>
@@ -74,21 +73,30 @@
           </div>
         </div>
 
-        <div class="place-page__details">
+        {{> ad slot="place-page" format="banner" size="728×90"}}
+
+        <div class="place-page__details{{#unless place.description}} place-page__details--single{{/unless}}">
           <section class="place-page__hours">
             <h2 class="place-page__h2">Opening hours</h2>
             <div data-place-hours>
               {{#if hoursText}}<p class="hours-raw">{{hoursText}}</p>{{else}}<p class="muted">No opening hours listed.</p>{{/if}}
             </div>
           </section>
-          <section class="place-page__map">
-            <h2 class="place-page__h2">On the map</h2>
-            <div class="place-page__map-box">
-              <div class="map" data-map></div>
-            </div>
-            <a class="link-arrow" href="map.html#place={{place.id}}">Open the full map</a>
+          {{#if place.description}}
+          <section class="place-page__about">
+            <h2 class="place-page__h2">About</h2>
+            <p class="place-page__desc">{{place.description}}</p>
           </section>
+          {{/if}}
         </div>
+
+        <section class="place-page__map">
+          <h2 class="place-page__h2">On the map</h2>
+          <div class="place-page__map-box">
+            <div class="map" data-map></div>
+          </div>
+          <a class="link-arrow" href="map.html#place={{place.id}}">Open the full map</a>
+        </section>
 
         <section class="place-page__nearby" data-place-block>
           <h2 class="place-page__h2">Nearby</h2>
