@@ -67,7 +67,7 @@ export function createMap(
     const photo = photoUrl(place);
     const src = photo && esc(photo.replace(/\.webp$/, '-sm.webp'));
     const inner = src
-      ? `<img class="pin__photo" alt="" decoding="async" data-src="${src}">`
+      ? `<img class="pin__photo" alt="${esc(place.name)}" decoding="async" data-src="${src}">`
       : `<span class="pin__icon">${cat?.icon || ''}</span>`;
     const marker = L.marker([place.lat, place.lng], {
       icon: L.divIcon({

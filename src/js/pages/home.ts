@@ -34,7 +34,23 @@ function pickFeatured(n: number): Place[] {
   return picked.slice(0, n);
 }
 
-$('[data-featured]').innerHTML = pickFeatured(6).map(card).join('');
+// Featured grid: always 3 full rows — 3 columns × 3 on desktop, 2 × 3 on phones.
+const ROWS = 3;
+const featuredGrid = $('[data-featured]');
+const columns = () => getComputedStyle(featuredGrid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+let shownColumns = 0;
+function renderFeatured() {
+  const cols = columns();
+  if (cols === shownColumns) return;
+  shownColumns = cols;
+  featuredGrid.innerHTML = pickFeatured(cols * ROWS).map(card).join('');
+}
+renderFeatured();
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(renderFeatured, 200);
+});
 
 // Map preview, created when it scrolls into view.
 const mapEl = $('[data-map]');

@@ -77,6 +77,8 @@ jobs:
           fi
 
       - name: Build
+        env:
+          VITE_CONTACT_ENDPOINT: ${{ secrets.VITE_CONTACT_ENDPOINT }}
         run: npm run build
 
       - name: Setup Pages

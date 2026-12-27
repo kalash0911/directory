@@ -122,8 +122,8 @@ export function media(p: Place, cls: string) {
     // the dialog always uses the 900px photo.
     const img =
       cls === 'card__media' && url.endsWith('.webp')
-        ? `<img src="${esc(url.replace(/\.webp$/, '-sm.webp'))}" srcset="${esc(url.replace(/\.webp$/, '-sm.webp'))} 480w, ${esc(url)} 900w" sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 260px" alt="" loading="lazy" decoding="async">`
-        : `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+        ? `<img src="${esc(url.replace(/\.webp$/, '-sm.webp'))}" srcset="${esc(url.replace(/\.webp$/, '-sm.webp'))} 480w, ${esc(url)} 900w" sizes="(max-width: 480px) 50vw, (max-width: 1024px) 33vw, 260px" alt="${esc(p.name)}" loading="lazy" decoding="async">`
+        : `<img src="${esc(url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
     return `<div class="${cls}">${img}</div>`;
   }
   return `<div class="${cls} ${cls}--placeholder" style="--cat:${c.color}">
