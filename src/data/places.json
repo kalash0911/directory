@@ -8,7 +8,7 @@
   },
   "source": "osm",
   "attribution": "Data © OpenStreetMap contributors (ODbL)",
-  "collectedAt": "2026-12-27T08:43:11.793Z",
+  "collectedAt": "2027-01-01T11:58:41.828Z",
   "places": [
     {
       "id": "osm-node-9493787989",
@@ -1414,6 +1414,73 @@
         }
       ],
       "tags": []
+    },
+    {
+      "id": "osm-node-5647247297",
+      "source": "osm",
+      "name": "Dampha Kitchen",
+      "category": "eat",
+      "type": "African Restaurant",
+      "address": "Payergasse 10",
+      "lat": 48.2140677,
+      "lng": 16.3365578,
+      "phone": null,
+      "website": "https://www.damphakitchen.com/dampha-kitchen-yppenplatz",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dampha%20Kitchen%2C%20Payergasse%2010",
+      "hours": [
+        {
+          "d": 0,
+          "o": 480,
+          "c": 1380
+        },
+        {
+          "d": 1,
+          "o": 660,
+          "c": 1380
+        },
+        {
+          "d": 2,
+          "o": 660,
+          "c": 1380
+        },
+        {
+          "d": 3,
+          "o": 660,
+          "c": 1380
+        },
+        {
+          "d": 4,
+          "o": 660,
+          "c": 1380
+        },
+        {
+          "d": 5,
+          "o": 660,
+          "c": 1380
+        },
+        {
+          "d": 6,
+          "o": 480,
+          "c": 1380
+        }
+      ],
+      "hoursText": null,
+      "hoursRaw": "Mo-Fr 11:00-23:00; Sa-Su,PH 08:00-23:00",
+      "description": null,
+      "photo": "photos/osm-node-5647247297-web.webp",
+      "photoCredit": [
+        {
+          "name": "damphakitchen.com",
+          "url": "https://www.damphakitchen.com/dampha-kitchen-yppenplatz"
+        }
+      ],
+      "tags": [
+        "African",
+        "Tapas",
+        "Vegetarian options",
+        "Outdoor seating",
+        "Wheelchair accessible"
+      ]
     },
     {
       "id": "osm-node-4344544555",
@@ -4621,31 +4688,6 @@
         {
           "name": "eliasgander / Mapillary, CC BY-SA 4.0",
           "url": "https://www.mapillary.com/app/?pKey=1884817622235740&focus=photo"
-        }
-      ],
-      "tags": []
-    },
-    {
-      "id": "osm-node-5647247297",
-      "source": "osm",
-      "name": "Yppster",
-      "category": "cafe",
-      "type": "Cafe",
-      "address": null,
-      "lat": 48.2140677,
-      "lng": 16.3365578,
-      "phone": null,
-      "website": null,
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Yppster%2C%20Yppenplatz%2C%20Vienna",
-      "hours": null,
-      "hoursText": null,
-      "hoursRaw": null,
-      "description": null,
-      "photo": "photos/osm-node-5647247297-mly.webp",
-      "photoCredit": [
-        {
-          "name": "fa30 / Mapillary, CC BY-SA 4.0",
-          "url": "https://www.mapillary.com/app/?pKey=774284263602542&focus=photo"
         }
       ],
       "tags": []
